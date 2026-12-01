@@ -8,3 +8,4 @@ logs/*
 *.parquet
 __pycache__/
 .env
+JEPA_IDEAS.md
