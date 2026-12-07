@@ -17,15 +17,15 @@
 ## How this review compares with earlier ones
 
 | Work | Scope | Brain MRI datasets | Catalogue | Image | Preprocessing | Features | Code |
-|---|---|---|:-:|:-:|:-:|:-:|:-:|
-| [MedSegBench (2024)](https://github.com/zekikus/MedSegBench) | Segmentation, all modalities | 1 of 35 | ✅ | ❌ | ❌ | ❌ | ✅ |
-| [Dishner et al. (2024)](https://doi.org/10.1002/jmri.29101) | MRI of all body parts | 49 of 110 | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Yearley et al. (2022)](https://doi.org/10.1093/noajnl/vdac099) | Glioma registries | Glioma only | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Andaloussi et al. (2024)](https://arxiv.org/abs/2409.00109) | Adult glioma | Glioma only | ✅ | ❌ | ❌ | ❌ | ❌ |
-| [Bonato et al. (2025)](https://doi.org/10.3390/s25061838) | BraTS 2012–2025 | BraTS only | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **This review** | **Adult 3D brain MRI** | **55** | ✅ | ✅ | ✅ | ✅ | ✅ |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| [MedSegBench (2024)](https://github.com/zekikus/MedSegBench) | All modalities · segmentation tasks | 1 of 35 | ✅ | ❌ | ❌ | ❌ | ✅ |
+| [Dishner et al. (2024)](https://doi.org/10.1002/jmri.29101) | MRI of all body parts · any condition | 49 of 110 | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [Yearley et al. (2022)](https://doi.org/10.1093/noajnl/vdac099) | Clinical and molecular registries · glioma | — (no imaging) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [Andaloussi et al. (2024)](https://arxiv.org/abs/2409.00109) | Brain MRI · adult glioma | 28 | ✅ | ❌ | ❌ | ❌ | ❌ |
+| [Bonato et al. (2025)](https://doi.org/10.3390/s25061838) | Brain MRI · BraTS challenges 2012–2024 | BraTS editions only | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **This review** | **Adult 3D brain MRI · healthy and any disease** | **55** | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-✅ = covered, ❌ = not covered. For more feature-level results, see the [probing study](representation_utility/README.md#comparison-with-related-work).
+✅ = covered, ❌ = not covered. Brain MRI datasets: number of brain MRI datasets reviewed ("x of y" when the review also covers other data). For more feature-level results, see the [probing study](representation_utility/README.md#comparison-with-related-work).
 
 ## Repository layout
 

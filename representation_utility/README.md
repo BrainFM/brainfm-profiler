@@ -19,17 +19,18 @@ Why do frozen foundation models fail on new brain MRI datasets? Code and result 
 
 ## Comparison with related work
 
-| Study | Images | Domains | Frozen encoders | Source decodable | Unseen-domain transfer | Explains failure | Dataset-signal removal |
-|---|---|---|---|:-:|:-:|:-:|---|
-| [Wachinger et al. (2021)](https://github.com/ai-med/Dataset-Bias) | Brain MRI | 17 studies | ❌ | ✅ | ❌ | ❌ | ❌ |
-| [Rahbar (2026)](https://github.com/saman-rahbar/scanner-fingerprints) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR | ✅ | ✅ | Partly | INLP, ComBat |
-| [Mielcarz et al. (2026)](https://arxiv.org/abs/2608.06613) | Brain MRI | 7 simulated artifacts | 5 FMs | ❌ | ❌ | ❌ | ❌ |
-| [Germani et al. (2026)](https://github.com/albarqounilab/fairness-mammo) | Mammography | 10 datasets | Several | ✅ | ✅ | Partly | Adversarial, worst-group |
-| [Nguyen et al. (2026)](https://github.com/biomedia-mira/mammo-ood) | Mammography | 3 + 12 datasets | 15 | ❌ | ✅ | ❌ | ❌ |
-| [PathoROB (2025)](https://github.com/bifold-pathomics/PathoROB); [de Jong et al. (2025)](https://arxiv.org/abs/2501.18055) | Pathology | Up to 34 centres | 10–20 | ✅ | ✅ | ❌ | ❌ |
-| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✅ | ✅ | ✅ | **4 methods, with controls** |
+| Study | Images | Shift tested | Frozen encoders | Dataset/site decodable | Transfer to unseen data | Explains why transfer fails | Dataset-signal removal |
+|---|---|---|:-:|:-:|:-:|:-:|---|
+| [Wachinger et al. (2021)](https://github.com/ai-med/Dataset-Bias) | Brain MRI | 17 studies | — | ✅ | ❌ | ❌ | ❌ |
+| [Rahbar (2026)](https://github.com/saman-rahbar/scanner-fingerprints) | Brain MRI | Sites within ABIDE I/II | 3 | ✅ | ✅ | Partly | INLP, ComBat |
+| [Navarro-González et al. (2026)](https://www.medrxiv.org/content/10.64898/2026.03.23.26348808v2) | Brain MRI | 8 scanners, same 20 subjects (reliability, no transfer) | 5 | ✅ | ❌ | ❌ | ❌ |
+| [Germani et al. (2026)](https://doi.org/10.1016/j.media.2026.104258) | Mammography | 10 datasets | 5 | ✅ | ✅ | Partly | DANN, FairDisCO, FADES |
+| [Nguyen et al. (2026)](https://github.com/biomedia-mira/mammo-ood) | Mammography | Train on 3 datasets, test on 12 | 15 | ❌ | ✅ | ❌ | ❌ |
+| [de Jong et al. (2025)](https://arxiv.org/abs/2501.18055) | Pathology | Medical centres | 10 | ✅ | ✅ | ❌ | ❌ |
+| [PathoROB (2025)](https://github.com/bifold-pathomics/PathoROB) | Pathology | 34 centres | 20 | ✅ | ✅ | ❌ | ❌ |
+| **This work** | **Brain MRI** | **17 independent datasets** | **8 + 3 controls** | ✅ | ✅ | ✅ | **4 methods, with controls** |
 
-✅ = studied, ❌ = not studied. Full references are in the paper.
+✅ = studied, ❌ = not studied, — = no frozen encoder probed. "Partly" = gives a cause for the failure but does not test it. Full references are in the paper.
 
 ## Encoders
 
