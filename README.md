@@ -38,7 +38,6 @@ A catalogue alone cannot tell if datasets can be pooled. Scans differ in size an
 | `covariate_shift/` | NFBS vs IXI feature shift after preprocessing |
 | `representation_utility/` | Probing study of frozen encoders ([README](representation_utility/README.md)) |
 | `figures/` | Paper figures and teaser TikZ sources |
-| `arxiv/` | LaTeX source of the probing preprint |
 
 ## Installation
 
