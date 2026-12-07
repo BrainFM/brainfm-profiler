@@ -22,15 +22,15 @@ Earlier studies show that frozen features fail on new datasets. This work explai
 
 | Study | Images | Domains | Frozen encoders | Source decodable | Unseen-domain transfer | Explains failure | Dataset-signal removal |
 |---|---|---|---|:-:|:-:|:-:|---|
-| [Wachinger et al. (2021)](https://doi.org/10.1016/j.media.2020.101879) | Brain MRI | 17 studies | – | ✓ | – | – | – |
-| [Rahbar (2026)](https://arxiv.org/abs/2608.10295) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR | ✓ | ✓ | Partly | INLP, ComBat |
-| [Mielcarz et al. (2026)](https://arxiv.org/abs/2608.06613) | Brain MRI | 7 simulated artifacts | 5 FMs | – | – | – | – |
-| [Germani et al. (2026)](https://doi.org/10.1016/j.media.2026.104258) | Mammography | 10 datasets | Several | ✓ | ✓ | Partly | Adversarial, worst-group |
-| [Nguyen et al. (2026)](https://arxiv.org/abs/2607.10358) | Mammography | 3 + 12 datasets | 15 | – | ✓ | – | – |
-| [de Jong et al.](https://arxiv.org/abs/2501.18055); [PathoROB](https://arxiv.org/abs/2507.17845) (2025) | Pathology | Up to 34 centres | 10–20 | ✓ | ✓ | – | – |
-| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✓ | ✓ | ✓ | **INLP, LEACE, CORAL, adversarial, with controls** |
+| [Wachinger et al. (2021)](https://doi.org/10.1016/j.media.2020.101879) | Brain MRI | 17 studies | ❌ | ✅ | ❌ | ❌ | ❌ |
+| [Rahbar (2026)](https://arxiv.org/abs/2608.10295) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR | ✅ | ✅ | Partly | INLP, ComBat |
+| [Mielcarz et al. (2026)](https://arxiv.org/abs/2608.06613) | Brain MRI | 7 simulated artifacts | 5 FMs | ❌ | ❌ | ❌ | ❌ |
+| [Germani et al. (2026)](https://doi.org/10.1016/j.media.2026.104258) | Mammography | 10 datasets | Several | ✅ | ✅ | Partly | Adversarial, worst-group |
+| [Nguyen et al. (2026)](https://arxiv.org/abs/2607.10358) | Mammography | 3 + 12 datasets | 15 | ❌ | ✅ | ❌ | ❌ |
+| [de Jong et al.](https://arxiv.org/abs/2501.18055); [PathoROB](https://arxiv.org/abs/2507.17845) (2025) | Pathology | Up to 34 centres | 10–20 | ✅ | ✅ | ❌ | ❌ |
+| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✅ | ✅ | ✅ | **INLP, LEACE, CORAL, adversarial, with controls** |
 
-✓ = studied. Full references are in the paper.
+✅ = studied, ❌ = not studied. Full references are in the paper.
 
 ## Data
 
