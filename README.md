@@ -7,10 +7,10 @@ This repository accompanies the paper
 (*Journal of Imaging*, 2025, 11(12), 454; preprint: [arXiv:2510.20196](https://arxiv.org/abs/2510.20196)).
 It also contains new experiments added after the paper was published: a cross-dataset benchmark of frozen representations from eight encoders, including brain-specific and general medical foundation models, on 17 public datasets (`representation_utility/`). These experiments are described in the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
 
-<p align="center"><img src="figures/teaser/fig_teaser_review.png" width="100%" alt="Overview: review of 55 public brain MRI datasets, per-scan profiling, preprocessing, and the dataset shift that remains"></p>
+<p align="center"><img src="figures/teaser/fig_teaser_review.png" width="100%" alt="Four levels of profiling public brain MRI datasets (dataset, image, preprocessing, feature), each with a check to run before pooling datasets for foundation-model training"></p>
 
-**Public brain MRI datasets cannot simply be pooled: they differ in size and in how the images are stored, and a dataset signal remains after standard preprocessing.**
-(1) Subjects per dataset across the 55 reviewed datasets (log scale): one cohort, UK Biobank, is far larger than the rest. (2) Per-scan profiles of 17 datasets: voxel size, orientation and intensity range all vary. (3) Preprocessing (real IXI scan before and after skull stripping) makes scans consistent within a dataset. (4) Image features of NFBS and IXI can still be told apart after preprocessing (schematic of the case study in `covariate_shift/`). The [frozen-encoder benchmark](representation_utility/README.md) tests whether this shift hurts foundation models.
+**We profile public brain MRI datasets at four levels, from the whole dataset down to learned features, and turn each level into a check to run before pooling datasets for foundation-model training (blue boxes).**
+(1) Dataset level: size, disease and modality of 55 public datasets; one cohort, UK Biobank, is far larger than the rest (subjects per dataset, log scale). (2) Image level: per-scan voxel size, orientation and intensity of 17 datasets; there is no common format. (3) Preprocessing: the effect of each step on these statistics (real IXI scan before and after skull stripping); scans become consistent within a dataset. (4) Feature level: DenseNet121 features of NFBS and IXI can still be told apart after preprocessing (schematic of the case study in `covariate_shift/`). The [frozen-encoder benchmark](representation_utility/README.md) tests whether this shift hurts foundation models.
 
 ## What is in this repository
 

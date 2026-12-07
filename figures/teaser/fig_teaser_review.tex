@@ -1,5 +1,5 @@
-% MESSAGE: Public brain MRI datasets are many but small, unevenly distributed and technically
-%          heterogeneous; standard preprocessing harmonises each dataset but a dataset signal remains.
+% MESSAGE: Profiling public brain MRI at four levels (dataset, image, preprocessing, feature) tells you
+%          what to check before pooling datasets for foundation-model training.
 % READER QUESTION: Can public brain MRI datasets simply be pooled to train a foundation model?
 % REMEMBER: (1) 55 datasets, one giant cohort, most small  (2) spacing/orientation/intensity differ
 %           (3) preprocessing does not remove the dataset shift
@@ -9,19 +9,21 @@
 %         (3) crops of figures/skull_stripping/skull_strip_ixi_pd.png;
 %         (4) schematic of the NFBS vs IXI covariate-shift case study (covariate_shift/), illustrative points.
 \begin{tikzpicture}[cf/figure, x=1mm, y=1mm]
-  \def\ytop{57}\def\ybot{-6}
+  \def\ytop{57}\def\ybot{-17}
   \begin{pgfonlayer}{cfback}
     \foreach \xa in {0, 44.3, 88.6, 132.9}{
       \fill[cfPanel, rounded corners=4pt] (\xa,\ybot) rectangle (\xa+43.1,\ytop);}
   \end{pgfonlayer}
-  \node[cf/title, anchor=north west] at (1.8,55.5) {\cfstepnum{1} Review};
-  \node[cf/title, anchor=north west] at (46.1,55.5) {\cfstepnum{2} Profile scans};
-  \node[cf/title, anchor=north west] at (90.4,55.5) {\cfstepnum{3} Preprocess};
-  \node[cf/title, anchor=north west] at (134.7,55.5) {\cfstepnum{4} Test the shift};
+  \node[cf/title, anchor=south west] at (0.5,58.8) {Four levels of profiling, each with a \textcolor{cfOurs}{pooling check} for foundation-model training};
+  \node[cf/title, anchor=north west] at (1.8,55.5) {\cfstepnum{1} Dataset level};
+  \node[cf/title, anchor=north west] at (46.1,55.5) {\cfstepnum{2} Image level};
+  \node[cf/title, anchor=north west] at (90.4,55.5) {\cfstepnum{3} Preprocessing};
+  \node[cf/title, anchor=north west] at (134.7,55.5) {\cfstepnum{4} Feature level};
 
   % ================= (1) 55 datasets, subjects per dataset (log scale) =================
-  \node[cf/note, anchor=north west, text=cfInk] at (2,48.6) {55 public datasets};
-  \def\yb{14}\def\dec{6.2}   % y of 10 subjects, mm per decade
+  \node[cf/note, anchor=north west, text=cfInk] at (2,48.6) {55 datasets reviewed};
+  \node[cf/note, anchor=north west] at (2,44.8) {size, disease, modality};
+  \def\yb{12.5}\def\dec{6.2}   % y of 10 subjects, mm per decade
   \foreach \v/\lab in {1/10, 2/100, 3/1k, 4/10k, 5/100k}{
     \pgfmathsetmacro{\yy}{\yb+(\v-1)*\dec}
     \draw[cfLine!45, line width=0.35pt] (9,\yy) -- (42,\yy);
@@ -35,8 +37,8 @@
   }
   \node[cf/note, anchor=west, text=cfInk] at (11.2,\yb+3.62*\dec) {UK Biobank};
   \pgfmathsetmacro{\ymed}{\yb+(log10(298)-1)*\dec}
-  \draw[cfOurs, cf/dashed, line width=0.7pt] (9.6,\ymed) -- (42,\ymed);
-  \node[font=\cfNoteFont, text=cfOurs, anchor=south east, inner sep=0.5pt] at (42,\ymed+0.3) {median 298};
+  \draw[cfInk, cf/dashed, line width=0.7pt] (9.6,\ymed) -- (42,\ymed);
+  \node[font=\cfNoteFont, text=cfInk, anchor=south east, inner sep=0.5pt] at (42,\ymed+0.3) {median 298};
   \node[cf/note, anchor=north] at (25.7,\yb-0.6) {subjects per dataset};
   \node[cf/note, align=center, text=cfInk] at (21.5,1.5) {16 healthy, 16 tumour,\\few MS, stroke, epilepsy};
 
@@ -68,28 +70,37 @@
   \node[cf/note, text=cfInk] at (65.85,-1.5) {\cfcross\ no common format};
 
   % ================= (3) preprocessing, real IXI example =================
-  \node[inner sep=0, draw=cfLine] (bef) at (99.8,36) {\includegraphics[width=17mm]{ixi_before.png}};
-  \node[inner sep=0, draw=cfLine] (aft) at (123.3,36) {\includegraphics[width=17mm]{ixi_after.png}};
+  \node[cf/note, anchor=north west, text=cfInk] at (90.6,48.6) {effect of each step};
+  \node[cf/note, anchor=north west] at (90.6,44.8) {on scan statistics};
+  \node[inner sep=0, draw=cfLine] (bef) at (99.8,30.8) {\includegraphics[width=17mm]{ixi_before.png}};
+  \node[inner sep=0, draw=cfLine] (aft) at (123.3,30.8) {\includegraphics[width=17mm]{ixi_after.png}};
   \draw[cf/flow] (bef.east) -- (aft.west);
   \node[cf/note, anchor=north] at (bef.south) {IXI, raw};
   \node[cf/note, anchor=north] at (aft.south) {skull-stripped};
-  \node[cf/note, text=cfInk, align=left, anchor=north west] at (90.6,20.5)
+  \node[cf/note, text=cfInk, align=left, anchor=north west] at (90.6,16.8)
     {intensity normalisation\\N4 bias field correction\\skull stripping (BET)\\registration to MNI152};
   \node[cf/note, text=cfInk] at (110.15,-1.5) {\cfcheck\ consistent within dataset};
 
   % ================= (4) residual shift (schematic) =================
-  \node[cf/note, anchor=north west, text=cfInk] at (134.9,48.6) {features after preprocessing};
-  \begin{scope}[shift={(154.45,28)}]
+  \node[cf/note, anchor=north west, text=cfInk] at (134.9,48.6) {DenseNet121 features};
+  \node[cf/note, anchor=north west] at (134.9,44.8) {residual dataset shift};
+  \begin{scope}[shift={(154.45,22)}]
     \foreach \x/\y in {-9.5/3.5,-7.5/6.5,-6/2,-10.5/0.5,-8/-1.5,-5/5,-4.5/0,-7/-4,-11.5/-2.5,-3.5/3}{
-      \draw[cfOurs, line width=0.7pt, fill=white] (\x,\y) circle (1);}
+      \draw[cfInk, line width=0.7pt, fill=white] (\x,\y) circle (1);}
     \foreach \x/\y in {4.5/-1,7/2,9.5/-2.5,6/-5,10.5/1.5,3.5/-4.5,8/5,5.5/3.5,11/-5,8.5/-0.5}{
       \fill[cfAccent] (\x-1,\y-0.9) -- (\x+1,\y-0.9) -- (\x,\y+1.1) -- cycle;}
     \draw[cfMuted, cf/dashed, line width=0.7pt] (-0.5,-9) -- (0.7,10);
-    \node[font=\cfNoteFont, text=cfOurs] at (-7.2,10) {NFBS};
+    \node[font=\cfNoteFont, text=cfInk] at (-7.2,10) {NFBS};
     \node[font=\cfNoteFont, text=cfAccent!80!black] at (7.8,9.5) {IXI};
   \end{scope}
-  \node[cf/note, text=cfInk] at (154.45,13.5) {\cfcross\ datasets still separable};
-  \node[draw=cfOurs, fill=cfOurs!8, rounded corners=2pt, align=center, font=\cfNoteFont,
-    text=cfInk, inner sep=1.6pt] at (154.45,0.3)
-    {Does it hurt foundation models?\\$\to$ frozen-encoder benchmark};
+  \node[cf/note, text=cfInk] at (154.45,-1.5) {\cfcross\ datasets still separable};
+
+  % ================= pooling checks (the practical output of each level) =================
+  \foreach \cx/\txt in {21.55/{rebalance cohorts\\and disease groups},
+      65.85/{standardise spacing,\\orientation \& intensity},
+      110.15/{same pipeline for all,\\not enough on its own},
+      154.45/{test for dataset shift\\before training}}{
+    \node[cf/ours, font=\cfNoteFont, text=cfInk, text width=37mm, minimum height=9mm,
+      inner ysep=1.5pt] at (\cx,-11.2) {\txt};
+  }
 \end{tikzpicture}
