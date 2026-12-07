@@ -1,20 +1,20 @@
-# brainfm-profiler
+# Profiling Public Brain MRI Datasets for Foundation Model Development
 
-Code and results for profiling public brain MRI datasets for foundation model development.
+[![Journal of Imaging](https://img.shields.io/badge/J.%20Imaging-2025-1f6feb)](https://www.mdpi.com/2313-433X/11/12/454)
+[![arXiv](https://img.shields.io/badge/arXiv-2510.20196-b31b1b)](https://arxiv.org/abs/2510.20196)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.13027-b31b1b)](https://arxiv.org/abs/2610.13027)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-This repository accompanies the paper
-**[A Structured Review and Quantitative Profiling of Public Brain MRI Datasets for Foundation Model Development](https://www.mdpi.com/2313-433X/11/12/454)**
-(*Journal of Imaging*, 2025, 11(12), 454; preprint: [arXiv:2510.20196](https://arxiv.org/abs/2510.20196)).
-It also contains new experiments added after the paper was published: a cross-dataset probing study of frozen representations from eight encoders, including brain-specific and general medical foundation models, on 17 public datasets (`representation_utility/`). These experiments are described in the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
+| | Paper | Code |
+|---|---|---|
+| 📄 Review and profiling of 55 public datasets | [A Structured Review and Quantitative Profiling of Public Brain MRI Datasets for Foundation Model Development](https://www.mdpi.com/2313-433X/11/12/454) (J. Imaging 2025) | `characterization/` `preprocessing/` `covariate_shift/` |
+| 🧠 Probing 8 encoders on 17 datasets | [Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027) (arXiv 2026) | [`representation_utility/`](representation_utility/README.md) |
 
 <p align="center"><img src="figures/teaser/fig_teaser_review.svg" width="100%" alt="Four levels of profiling public brain MRI datasets (dataset, image, preprocessing, feature), each with a check to run before pooling datasets for foundation-model training"></p>
 
-**We profile public brain MRI datasets at four levels, from the whole dataset down to learned features, and turn each level into a check to run before pooling datasets for foundation-model training (blue boxes).**
-(1) Dataset level: size, disease and modality of 55 public datasets; one cohort, UK Biobank, is far larger than the rest (subjects per dataset, log scale). (2) Image level: per-scan voxel size, orientation and intensity of 17 datasets; there is no common format. (3) Preprocessing: the effect of each step on these statistics (real IXI scan before and after skull stripping); scans become consistent within a dataset. (4) Feature level: DenseNet121 features of NFBS and IXI can still be told apart after preprocessing (schematic of the case study in `covariate_shift/`). The [probing study](representation_utility/README.md) tests whether this shift hurts foundation models.
+**Four levels of profiling, from dataset to learned features, each turned into a check to run before pooling datasets.**
 
 ## How this review compares with earlier ones
-
-Earlier surveys list datasets. This review also measures them, at all four levels.
 
 | Work | Scope | Brain MRI datasets | Catalogue | Image | Preprocessing | Features | Code |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|
@@ -27,42 +27,29 @@ Earlier surveys list datasets. This review also measures them, at all four level
 
 ✅ = covered, ❌ = not covered. For more feature-level results, see the [probing study](representation_utility/README.md#comparison-with-related-work).
 
-## What is in this repository
+## Repository layout
 
-| Folder | Contents | Used in |
-|---|---|---|
-| `characterization/` | Literature search, per-scan metadata extraction (shape, voxel spacing, orientation, intensity), image-level analysis, and the corpus composition figure | Paper and new experiments |
-| `characterization/metadata/` | One CSV per dataset with the per-scan descriptors | Paper and new experiments |
-| `preprocessing/` | Preprocessing pipeline: histogram-matching intensity normalization, N4 bias field correction (SimpleITK), FSL BET skull stripping, and ANTs SyN registration to MNI152 | Paper |
-| `covariate_shift/` | Residual covariate shift between NFBS and IXI after preprocessing, using DenseNet121 features of a central axial slice | Paper |
-| `figures/` | Preprocessing example figures from the paper; `figures/teaser/` holds the TikZ sources of the two overview figures | Paper and new experiments |
-| `representation_utility/` | Probing study of frozen representations: embedding extraction, dataset and sequence probes, leave-one-dataset-out transfer, and removal of the dataset signal | New experiments |
-| `arxiv/` | LaTeX source, figures and PDF of the preprint for the new experiments | New experiments |
-
-## Probing study of frozen representations
-
-The probing study of frozen representations on 17 public datasets has its own README with findings, installation, reproduction steps and citation: **[representation_utility/README.md](representation_utility/README.md)**.
+| Folder | Contents |
+|---|---|
+| `characterization/` | Literature search, per-scan metadata, image-level analysis |
+| `preprocessing/` | Intensity normalization, N4, skull stripping, MNI registration |
+| `covariate_shift/` | NFBS vs IXI feature shift after preprocessing |
+| `representation_utility/` | Probing study of frozen encoders ([README](representation_utility/README.md)) |
+| `figures/` | Paper figures and teaser TikZ sources |
+| `arxiv/` | LaTeX source of the probing preprint |
 
 ## Installation
 
 ```bash
-git clone https://github.com/BrainFM/brainfm-profiler.git
-cd brainfm-profiler
+git clone https://github.com/BrainFM/brainfm-profiler.git && cd brainfm-profiler
+pip install -r requirements.txt   # FSL is also needed for preprocessing/
 ```
 
-For the paper code (`characterization/`, `preprocessing/`, `covariate_shift/`):
-
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-`preprocessing/` also needs [FSL](https://fsl.fmrib.ox.ac.uk/fsl/) for skull stripping.
+The probing study has its own setup in [representation_utility/README.md](representation_utility/README.md).
 
 ## Data
 
-The datasets are not redistributed. Download them from their original sources, listed in the paper, into one folder with one subfolder per dataset, and set the environment variable `DATASETS_DIR` to that folder. The scripts in `representation_utility/` also read it from `representation_utility/.env`, and `source representation_utility/configs/env.sh` exports it for the rest of the repository. Image paths in the metadata CSVs in `characterization/metadata/` are relative to `DATASETS_DIR`. If a local folder is named differently, use `path_rewrite` in `representation_utility/configs/datasets.yaml`.
+Datasets are not redistributed. Download them (sources in the paper) into one folder, one subfolder per dataset, and point `DATASETS_DIR` to it. Paths in `characterization/metadata/` are relative to `DATASETS_DIR`.
 
 ## Citation
 

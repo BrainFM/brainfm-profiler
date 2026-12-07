@@ -1,24 +1,23 @@
-# Dataset-specific encoding of image content underlies cross-dataset failure in brain MRI foundation models
+# Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models
 
-Code and result tables for the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
+[![arXiv](https://img.shields.io/badge/arXiv-2610.13027-b31b1b)](https://arxiv.org/abs/2610.13027)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](../LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.14-3776ab)](requirements.txt)
 
-Frozen features of medical foundation models are known to retain where a scan came from and to lose accuracy on new datasets. This work asks why. Eight frozen representations are evaluated on 4,167 volumes from 17 public brain MRI datasets by predicting the MRI sequence (T1, T1c, T2, FLAIR) on a dataset held out from training.
+Why do frozen foundation models fail on new brain MRI datasets? Code and result tables for probing 8 encoders on 4,167 volumes from 17 public datasets.
 
 <p align="center"><img src="../figures/teaser/fig_teaser_encoders.svg" width="100%" alt="Overview: encoders recognise the sequence within a dataset but lose it on unseen datasets because sequence directions disagree across datasets; removing the dataset signal does not help"></p>
 
 **Frozen encoders recognise the MRI sequence inside every dataset but lose it on an unseen one, because each dataset encodes the sequence along a different direction.**
-(a) Sequence balanced accuracy within a dataset (open circles) and on a held-out dataset (filled). Only 3DINO and SAM-Med3D keep most of it. (b) Schematic: when the T1→T2 direction is the same in every dataset, a probe trained on A–C works on a new dataset, even if the datasets sit in different places; when the directions differ, it fails. Direction consistency is measured per held-out dataset and tracks transfer. (c) Removing the dataset signal from 3DINO features with four methods never raises transfer above the uncorrected 0.72, and no encoder gains, because dataset and sequence share feature directions.
 
 ## Main findings
 
-- Every representation identifies the source dataset (balanced accuracy 0.84–0.95) and recognizes the sequence within a dataset (0.84–0.97).
-- On an unseen dataset, only the broadly pretrained 3DINO (0.72) and SAM-Med3D (0.69) keep the sequence. All others, including two brain-specific foundation models, fall to 0.44–0.55. Controls attribute the advantage to pretraining.
-- Transfer follows **direction consistency**: whether the directions that separate the sequences agree across datasets. It explains which held-out datasets fail (for the sequence and for sex), ranks representations from the training datasets alone, and, computed on an unlabelled new dataset, warns of failure better than confidence-based estimators.
-- Removing the dataset signal (INLP, LEACE, CORAL, adversarial), each against a matched control, never improves sequence transfer, because dataset and sequence share feature directions. A centring test shows when alignment can help instead.
+- Every encoder identifies the source dataset (balanced accuracy 0.84–0.95) and the sequence within a dataset (0.84–0.97).
+- On an unseen dataset, only 3DINO (0.72) and SAM-Med3D (0.69) keep the sequence; the rest, including two brain-specific models, fall to 0.44–0.55.
+- Transfer follows **direction consistency**: whether sequence directions agree across datasets. On an unlabelled new dataset, it predicts failure better than confidence-based estimators.
+- Removing the dataset signal (INLP, LEACE, CORAL, adversarial) never improves transfer, because dataset and sequence share feature directions.
 
 ## Comparison with related work
-
-Earlier studies show that frozen features fail on new datasets. This work explains why.
 
 | Study | Images | Domains | Frozen encoders | Source decodable | Unseen-domain transfer | Explains failure | Dataset-signal removal |
 |---|---|---|---|:-:|:-:|:-:|---|
@@ -28,31 +27,30 @@ Earlier studies show that frozen features fail on new datasets. This work explai
 | [Germani et al. (2026)](https://github.com/albarqounilab/fairness-mammo) | Mammography | 10 datasets | Several | ✅ | ✅ | Partly | Adversarial, worst-group |
 | [Nguyen et al. (2026)](https://github.com/biomedia-mira/mammo-ood) | Mammography | 3 + 12 datasets | 15 | ❌ | ✅ | ❌ | ❌ |
 | [PathoROB (2025)](https://github.com/bifold-pathomics/PathoROB); [de Jong et al. (2025)](https://arxiv.org/abs/2501.18055) | Pathology | Up to 34 centres | 10–20 | ✅ | ✅ | ❌ | ❌ |
-| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✅ | ✅ | ✅ | **INLP, LEACE, CORAL, adversarial, with controls** |
+| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✅ | ✅ | ✅ | **4 methods, with controls** |
 
 ✅ = studied, ❌ = not studied. Full references are in the paper.
 
+## Encoders
+
+| Group | Encoders |
+|---|---|
+| Baselines | Image statistics, untrained DenseNet-121, MedicalNet, SwinUNETR |
+| Brain-specific | BrainIAC, BrainFM |
+| General medical | 3DINO, SAM-Med3D |
+| Controls | Random-weight 3DINO, z-scored 3DINO, percentile MedicalNet |
+
+Volumes are reoriented to RAS, resampled to 2 mm and cropped or padded to 128³; each encoder then gets its own input scaling (`scripts/extract_fm_embeddings.py`).
+
 ## Data
 
-The 17 datasets are public and must be downloaded from their original sources under their own licences (see the paper for the list and references). The images and the extracted embeddings are not redistributed here. The repository contains only per-scan descriptors (shape, voxel spacing, orientation, intensity range) and the following lists and labels:
+Datasets and embeddings are not redistributed. Download the 17 datasets (sources in the paper) into `DATASETS_DIR`, one subfolder per dataset, and set it in `.env`. Included:
 
-- `results/tables/sampled_scans.csv`: the 4,167 scans used (dataset, patient, image ID, sequence).
-- `configs/datasets.yaml`: the datasets and their metadata CSVs (in `../characterization/metadata/`). Image paths in the CSVs are relative to `DATASETS_DIR`, the folder that holds one subfolder per dataset (`IXI/`, `NFBS/`, `BraTS25/`, ...). Set it in `.env`. If a local folder is named differently, use `path_rewrite`.
-- `metadata/`: age and sex for IXI (ID, sex and age only, from the IXI demographics sheet; IXI data are CC BY-SA 3.0, https://brain-development.org/ixi-dataset/) and the UPENN-GBM clinical table (TCIA, CC BY 4.0, https://doi.org/10.7937/TCIA.709X-DN49).
+- `results/tables/sampled_scans.csv`: the 4,167 scans used.
+- `configs/datasets.yaml`: datasets and metadata CSVs; use `path_rewrite` if a local folder name differs.
+- `metadata/`: IXI age and sex ([CC BY-SA 3.0](https://brain-development.org/ixi-dataset/)) and the UPENN-GBM clinical table ([CC BY 4.0](https://doi.org/10.7937/TCIA.709X-DN49)).
 
-Age and sex for the other datasets are read from files that come with each download. One of them must be placed by hand: the OASIS-2 demographics sheet `oasis_longitudinal_demographics.xlsx` from https://sites.wustl.edu/oasisbrains/ goes in `$DATASETS_DIR/OASIS-2/`.
-
-## Representations
-
-| Group | Representations |
-|---|---|
-| Baselines | Handcrafted image statistics, untrained 3D DenseNet-121, MedicalNet (ResNet-34), SwinUNETR (self-supervised on CT) |
-| Brain-specific foundation models | BrainIAC, BrainFM |
-| Broadly pretrained medical foundation models | 3DINO, SAM-Med3D |
-
-Controls: 3DINO with random weights, 3DINO with z-score input, MedicalNet with percentile input.
-
-All volumes are reoriented to RAS, resampled to 2 mm and cropped or padded to 128³. Each encoder then gets only its own input size and intensity scaling (see `scripts/extract_fm_embeddings.py`).
+Place the OASIS-2 sheet `oasis_longitudinal_demographics.xlsx` ([OASIS](https://sites.wustl.edu/oasisbrains/)) in `$DATASETS_DIR/OASIS-2/` by hand.
 
 ## Installation
 
@@ -65,11 +63,9 @@ pip install -r requirements.txt
 cp .env.example .env               # set DATASETS_DIR; optionally add a Hugging Face token
 ```
 
-Tested with Python 3.14 and the versions pinned in `requirements.txt`.
-
 ### Foundation model code and weights
 
-The model code and checkpoints are not included. After setup, this folder should contain:
+Not included. After setup:
 
 ```
 representation_utility/
@@ -85,7 +81,7 @@ representation_utility/
     └── sammed3d/sam_med3d_turbo.pth
 ```
 
-**1. Model code.** Only three repositories are imported (BrainIAC is rebuilt with MONAI's ViT, so its code is not needed):
+**1. Model code**, pinned to the commits used (BrainIAC needs none):
 
 ```bash
 git clone https://github.com/AICONSlab/3DINO.git external/3DINO
@@ -96,9 +92,7 @@ git clone https://github.com/uni-medical/SAM-Med3D.git external/SAM-Med3D
 git -C external/SAM-Med3D checkout f3de1fa10da98e46f49f176773d2b1e306ba131f
 ```
 
-No extra installation is needed: the scripts add these folders to the Python path themselves.
-
-**2. Checkpoints.** The 3DINO weights are gated: accept the terms on https://huggingface.co/AICONSlab/3DINO-ViT, then log in with `hf auth login` or set `HF_TOKEN` in `.env`.
+**2. Checkpoints.** 3DINO is gated: accept the terms on [Hugging Face](https://huggingface.co/AICONSlab/3DINO-ViT), then `hf auth login` or set `HF_TOKEN` in `.env`.
 
 ```bash
 hf download AICONSlab/3DINO-ViT 3dino_vit_weights.pth \
@@ -111,15 +105,15 @@ curl -L -o weights/model_swinvit.pt \
     https://github.com/Project-MONAI/MONAI-extra-test-data/releases/download/0.8.1/model_swinvit.pt
 ```
 
-BrainIAC is distributed through the link in the [BrainIAC README](https://github.com/AIM-KannLab/BrainIAC#model-checkpoints). Download `BrainIAC.ckpt` from there and save it as `weights/brainiac/BrainIAC.ckpt`. MedicalNet (ResNet-34) needs no manual step: MONAI downloads it from `TencentMedicalNet/MedicalNet-Resnet34` into `weights/hf_cache/` on first use.
+BrainIAC: get `BrainIAC.ckpt` from the [BrainIAC README](https://github.com/AIM-KannLab/BrainIAC#model-checkpoints) into `weights/brainiac/`. MedicalNet downloads itself on first use.
 
-**3. Check** that the files are identical to the ones used for the paper:
+**3. Verify** the checksums:
 
 ```bash
 shasum -a 256 -c configs/weights.sha256      # Linux: sha256sum -c configs/weights.sha256
 ```
 
-The checkpoints keep their own licences. The 3DINO weights (CC BY-NC-ND 4.0) and BrainIAC (Mass General Brigham non-commercial licence) are for non-commercial use only.
+3DINO (CC BY-NC-ND 4.0) and BrainIAC weights are for non-commercial use only.
 
 ## Reproducing the results
 
@@ -151,7 +145,7 @@ python scripts/removal_lodo.py --merge        #   then merge
 python scripts/fig_transfer.py                # transfer per encoder, identification vs transfer
 ```
 
-`benchmark_fm.py` reuses `results/tables/decodability.csv` and `pairwise_transfer.csv` from earlier analyses; both are committed.
+`benchmark_fm.py` also reads the committed `decodability.csv` and `pairwise_transfer.csv`.
 
 ## Where each result comes from
 
@@ -166,7 +160,7 @@ python scripts/fig_transfer.py                # transfer per encoder, identifica
 | Label-free failure prediction | `failure_prediction.py` | `failure_prediction{,_summary}.csv` |
 | Dataset-signal removal | `removal_lodo.py` | `removal_lodo{,_summary}.csv` |
 
-The committed tables are the ones behind the reported numbers. Figures are written to `results/figures/`. Other scripts in `scripts/` belong to earlier analyses and are not needed for the paper. Their outputs are kept in `results/archive/` (see its README).
+Figures go to `results/figures/`. Scripts not listed here belong to earlier analyses (outputs in `results/archive/`).
 
 ## Citation
 
