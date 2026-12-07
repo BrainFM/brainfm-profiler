@@ -1,0 +1,95 @@
+% MESSAGE: Public brain MRI datasets are many but small, unevenly distributed and technically
+%          heterogeneous; standard preprocessing harmonises each dataset but a dataset signal remains.
+% READER QUESTION: Can public brain MRI datasets simply be pooled to train a foundation model?
+% REMEMBER: (1) 55 datasets, one giant cohort, most small  (2) spacing/orientation/intensity differ
+%           (3) preprocessing does not remove the dataset shift
+% SOURCE: (1) characterization/corpus_datasets.csv (55 datasets, subjects, domain);
+%         (2) characterization/metadata/*.csv for the 17 datasets of representation_utility/configs/datasets.yaml
+%             (19,977 scans; min/max voxel spacing, axcodes, per-dataset median of the scan maximum);
+%         (3) crops of figures/skull_stripping/skull_strip_ixi_pd.png;
+%         (4) schematic of the NFBS vs IXI covariate-shift case study (covariate_shift/), illustrative points.
+\begin{tikzpicture}[cf/figure, x=1mm, y=1mm]
+  \def\ytop{57}\def\ybot{-6}
+  \begin{pgfonlayer}{cfback}
+    \foreach \xa in {0, 44.3, 88.6, 132.9}{
+      \fill[cfPanel, rounded corners=4pt] (\xa,\ybot) rectangle (\xa+43.1,\ytop);}
+  \end{pgfonlayer}
+  \node[cf/title, anchor=north west] at (1.8,55.5) {\cfstepnum{1} Review};
+  \node[cf/title, anchor=north west] at (46.1,55.5) {\cfstepnum{2} Profile scans};
+  \node[cf/title, anchor=north west] at (90.4,55.5) {\cfstepnum{3} Preprocess};
+  \node[cf/title, anchor=north west] at (134.7,55.5) {\cfstepnum{4} Test the shift};
+
+  % ================= (1) 55 datasets, subjects per dataset (log scale) =================
+  \node[cf/note, anchor=north west, text=cfInk] at (2,48.6) {55 public datasets};
+  \def\yb{14}\def\dec{6.2}   % y of 10 subjects, mm per decade
+  \foreach \v/\lab in {1/10, 2/100, 3/1k, 4/10k, 5/100k}{
+    \pgfmathsetmacro{\yy}{\yb+(\v-1)*\dec}
+    \draw[cfLine!45, line width=0.35pt] (9,\yy) -- (42,\yy);
+    \node[cf/note, anchor=east, inner sep=0.5pt] at (8.6,\yy) {\lab};
+  }
+  \foreach [count=\i] \L in {5.000,3.386,3.269,3.257,3.250,3.222,3.202,3.196,3.079,3.047,3.046,3.045,2.980,2.968,2.875,2.834,2.799,2.764,2.695,2.667,2.645,2.633,2.619,2.615,2.602,2.555,2.528,2.474,2.435,2.362,2.354,2.334,2.230,2.193,2.176,2.167,2.097,2.057,2.000,1.982,1.978,1.924,1.919,1.875,1.820,1.778,1.763,1.699,1.690,1.653,1.568,1.531,1.519,1.477,1.114}{
+    \pgfmathsetmacro{\yy}{\yb+(\L-1)*\dec}
+    \pgfmathsetmacro{\xx}{9.6+(\i-1)*0.6}
+    \ifnum\i=1 \fill[cfAccent] (\xx,\yb) rectangle (\xx+0.45,\yy);
+    \else \fill[cfBase!70] (\xx,\yb) rectangle (\xx+0.45,\yy); \fi
+  }
+  \node[cf/note, anchor=west, text=cfInk] at (11.2,\yb+3.62*\dec) {UK Biobank};
+  \pgfmathsetmacro{\ymed}{\yb+(log10(298)-1)*\dec}
+  \draw[cfOurs, cf/dashed, line width=0.7pt] (9.6,\ymed) -- (42,\ymed);
+  \node[font=\cfNoteFont, text=cfOurs, anchor=south east, inner sep=0.5pt] at (42,\ymed+0.3) {median 298};
+  \node[cf/note, anchor=north] at (25.7,\yb-0.6) {subjects per dataset};
+  \node[cf/note, align=center, text=cfInk] at (21.5,1.5) {16 healthy, 16 tumour,\\few MS, stroke, epilepsy};
+
+  % ================= (2) image-level profile =================
+  \node[cf/note, anchor=north west, text=cfInk] at (46.3,48.6) {17 datasets, 19,977 scans};
+  % voxel size
+  \node[cf/note, anchor=west] at (46.3,40.5) {voxel size};
+  \node[font=\cfLabelFont\bfseries, text=cfInk, anchor=west] at (46.3,36) {0.23 -- 9.6 mm};
+  % orientation chips
+  \node[cf/note, anchor=west] at (46.3,29.8) {orientation: 12 axis codes};
+  \foreach [count=\i] \c in {LPS,RAS,LAS,RSA,PSR,ASL}{
+    \node[draw=cfLine, fill=white, rounded corners=1.2pt, font=\sffamily\footnotesize, inner xsep=1pt,
+      inner ysep=1.2pt, minimum width=6.1mm] at ({47.2+(\i-1)*6.8+2.8},25) {\c};
+  }
+  % intensity: per-dataset median of scan maximum, log scale 100..1e6 over 37 mm
+  \node[cf/note, anchor=west] at (46.3,17.5) {max intensity per dataset};
+  \def\xl{48.6}\def\dx{9.6}
+  \draw[cfMuted, line width=0.5pt] (\xl,10) -- (\xl+3.8*\dx,10);
+  \foreach \v/\lab in {2/100, 3/1k, 4/10k, 5/100k}{
+    \pgfmathsetmacro{\xx}{\xl+(\v-2)*\dx}
+    \draw[cfMuted, line width=0.5pt] (\xx,10) -- (\xx,9);
+    \node[cf/note, anchor=north, inner sep=0.8pt] at (\xx,8.6) {\lab};
+  }
+  \foreach \v [count=\i] in {2.736,2.884,3.050,3.112,3.128,3.129,3.162,3.176,3.202,3.218,3.275,3.298,3.421,3.612,3.612,3.805,5.121}{
+    \pgfmathsetmacro{\xx}{\xl+(\v-2)*\dx}
+    \pgfmathsetmacro{\yy}{12.3+mod(\i,2)*1.6}
+    \fill[cfAccent, fill opacity=0.85] (\xx,\yy) circle (0.8);
+  }
+  \node[cf/note, text=cfInk] at (65.85,-1.5) {\cfcross\ no common format};
+
+  % ================= (3) preprocessing, real IXI example =================
+  \node[inner sep=0, draw=cfLine] (bef) at (99.8,36) {\includegraphics[width=17mm]{ixi_before.png}};
+  \node[inner sep=0, draw=cfLine] (aft) at (123.3,36) {\includegraphics[width=17mm]{ixi_after.png}};
+  \draw[cf/flow] (bef.east) -- (aft.west);
+  \node[cf/note, anchor=north] at (bef.south) {IXI, raw};
+  \node[cf/note, anchor=north] at (aft.south) {skull-stripped};
+  \node[cf/note, text=cfInk, align=left, anchor=north west] at (90.6,20.5)
+    {intensity normalisation\\N4 bias field correction\\skull stripping (BET)\\registration to MNI152};
+  \node[cf/note, text=cfInk] at (110.15,-1.5) {\cfcheck\ consistent within dataset};
+
+  % ================= (4) residual shift (schematic) =================
+  \node[cf/note, anchor=north west, text=cfInk] at (134.9,48.6) {features after preprocessing};
+  \begin{scope}[shift={(154.45,28)}]
+    \foreach \x/\y in {-9.5/3.5,-7.5/6.5,-6/2,-10.5/0.5,-8/-1.5,-5/5,-4.5/0,-7/-4,-11.5/-2.5,-3.5/3}{
+      \draw[cfOurs, line width=0.7pt, fill=white] (\x,\y) circle (1);}
+    \foreach \x/\y in {4.5/-1,7/2,9.5/-2.5,6/-5,10.5/1.5,3.5/-4.5,8/5,5.5/3.5,11/-5,8.5/-0.5}{
+      \fill[cfAccent] (\x-1,\y-0.9) -- (\x+1,\y-0.9) -- (\x,\y+1.1) -- cycle;}
+    \draw[cfMuted, cf/dashed, line width=0.7pt] (-0.5,-9) -- (0.7,10);
+    \node[font=\cfNoteFont, text=cfOurs] at (-7.2,10) {NFBS};
+    \node[font=\cfNoteFont, text=cfAccent!80!black] at (7.8,9.5) {IXI};
+  \end{scope}
+  \node[cf/note, text=cfInk] at (154.45,13.5) {\cfcross\ datasets still separable};
+  \node[draw=cfOurs, fill=cfOurs!8, rounded corners=2pt, align=center, font=\cfNoteFont,
+    text=cfInk, inner sep=1.6pt] at (154.45,0.3)
+    {Does it hurt foundation models?\\$\to$ frozen-encoder benchmark};
+\end{tikzpicture}

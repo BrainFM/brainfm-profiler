@@ -7,6 +7,11 @@ This repository accompanies the paper
 (*Journal of Imaging*, 2025, 11(12), 454; preprint: [arXiv:2510.20196](https://arxiv.org/abs/2510.20196)).
 It also contains new experiments added after the paper was published: a cross-dataset benchmark of frozen representations from eight encoders, including brain-specific and general medical foundation models, on 17 public datasets (`representation_utility/`). These experiments are described in the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
 
+<p align="center"><img src="figures/teaser/fig_teaser_review.png" width="100%" alt="Overview: review of 55 public brain MRI datasets, per-scan profiling, preprocessing, and the dataset shift that remains"></p>
+
+**Public brain MRI datasets cannot simply be pooled: they differ in size and in how the images are stored, and a dataset signal remains after standard preprocessing.**
+(1) Subjects per dataset across the 55 reviewed datasets (log scale): one cohort, UK Biobank, is far larger than the rest. (2) Per-scan profiles of 17 datasets: voxel size, orientation and intensity range all vary. (3) Preprocessing (real IXI scan before and after skull stripping) makes scans consistent within a dataset. (4) Image features of NFBS and IXI can still be told apart after preprocessing (schematic of the case study in `covariate_shift/`). The [frozen-encoder benchmark](representation_utility/README.md) tests whether this shift hurts foundation models.
+
 ## What is in this repository
 
 | Folder | Contents | Used in |
@@ -15,7 +20,7 @@ It also contains new experiments added after the paper was published: a cross-da
 | `characterization/metadata/` | One CSV per dataset with the per-scan descriptors | Paper and new experiments |
 | `preprocessing/` | Preprocessing pipeline: histogram-matching intensity normalization, N4 bias field correction (SimpleITK), FSL BET skull stripping, and ANTs SyN registration to MNI152 | Paper |
 | `covariate_shift/` | Residual covariate shift between NFBS and IXI after preprocessing, using DenseNet121 features of a central axial slice | Paper |
-| `figures/` | Preprocessing example figures from the paper | Paper |
+| `figures/` | Preprocessing example figures from the paper; `figures/teaser/` holds the TikZ sources of the two overview figures | Paper and new experiments |
 | `representation_utility/` | Frozen-representation benchmark: embedding extraction, dataset and sequence probes, leave-one-dataset-out transfer, and removal of the dataset signal | New experiments |
 | `arxiv/` | LaTeX source, figures and PDF of the preprint for the new experiments | New experiments |
 

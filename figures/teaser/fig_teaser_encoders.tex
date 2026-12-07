@@ -1,0 +1,99 @@
+% MESSAGE: Frozen brain MRI encoders recognise the MRI sequence inside every dataset but lose it on an
+%          unseen one, because the sequence is encoded along different directions in each dataset;
+%          so removing the dataset signal cannot help.
+% READER QUESTION: Why do frozen foundation-model features fail on a new dataset?
+% REMEMBER: (1) within a dataset fine, unseen dataset fails (except 3DINO, SAM-Med3D)
+%           (2) cause = sequence directions disagree across datasets, not dataset shift
+%           (3) removing the dataset signal does not improve transfer
+% SOURCE: (a) arxiv/main.tex Table tab:main, columns "Seq. within" and "10 multi-seq.";
+%         (b) schematic (illustrative); consistency ranges and rho from arxiv/main.tex Sec. consistency;
+%         (c) representation_utility/results/tables/removal_lodo_summary.csv, 3dino rows,
+%             multi_balanced_acc_before / _after.
+\begin{tikzpicture}[cf/figure, x=1mm, y=1mm]
+  % ---------- panel frames ----------
+  \def\ytop{57}\def\ybot{-6}
+  \foreach \xa/\xb/\nm in {0/59/pa, 63/121/pb, 125/176/pc}{
+    \begin{pgfonlayer}{cfback}
+      \fill[cfPanel, rounded corners=4pt] (\xa,\ybot) rectangle (\xb,\ytop);
+    \end{pgfonlayer}
+  }
+  \node[cf/title, anchor=north west] at (2,55.5) {(a) Known within, lost across};
+  \node[cf/title, anchor=north west] at (65,55.5) {(b) Cause: directions disagree};
+  \node[cf/title, anchor=north west] at (127,55.5) {(c) Removal does not help};
+
+  % ================= (a) dumbbell: within dataset vs unseen dataset =================
+  \def\xm#1{(22+(#1-0.25)/0.75*35)}
+  % legend
+  \draw[cfMuted, line width=0.8pt, fill=white] (6,47.5) circle (1.1);
+  \node[cf/note, anchor=west, text=cfInk] at (7.8,47.5) {within a dataset};
+  \fill[cfInk] (33,47.5) circle (1.1);
+  \node[cf/note, anchor=west, text=cfInk] at (34.8,47.5) {unseen dataset};
+  % grid
+  \foreach \v/\lab in {0.25/chance, 0.5/0.5, 0.75/0.75, 1/1.0}{
+    \draw[cfLine!50, line width=0.4pt] ({22+(\v-0.25)/0.75*34},4) -- ({22+(\v-0.25)/0.75*34},43);
+    \node[cf/note, anchor=north] at ({22+(\v-0.25)/0.75*34},3.6) {\lab};
+  }
+  \node[cf/note, anchor=north] at (39,-0.2) {sequence balanced accuracy};
+  % rows: name / within / unseen / colour
+  \foreach \i/\nm/\w/\u/\c in {
+      0/3DINO/0.97/0.72/cfOurs, 1/SAM-Med3D/0.93/0.69/cfOurs,
+      2/BrainFM/0.93/0.55/cfBad, 3/BrainIAC/0.84/0.50/cfBad,
+      4/Untrained CNN/0.93/0.49/cfBad, 5/SwinUNETR/0.91/0.47/cfBad,
+      6/MedicalNet/0.89/0.44/cfBad, 7/Handcrafted/0.85/0.44/cfBad}{
+    \pgfmathsetmacro{\yy}{40-\i*4.6}
+    \pgfmathsetmacro{\xw}{22+(\w-0.25)/0.75*34}
+    \pgfmathsetmacro{\xu}{22+(\u-0.25)/0.75*34}
+    \node[cf/note, anchor=east, text=cfInk] at (20.5,\yy) {\nm};
+    \draw[\c!60, line width=1.4pt] (\xu,\yy) -- (\xw,\yy);
+    \draw[cfMuted, line width=0.8pt, fill=white] (\xw,\yy) circle (1.1);
+    \fill[\c] (\xu,\yy) circle (1.25);
+  }
+  \node[font=\cfNoteFont\bfseries, text=cfOurs, anchor=south] at ({22+(0.72-0.25)/0.75*34},41.2) {0.72};
+
+  % ================= (b) schematic: sequence directions per dataset =================
+  % one dataset: ellipse, T1 (open) -> T2 (filled) arrow at angle #3
+  \newcommand{\dset}[5]{% x, y, angle, style colour, label
+    \draw[#4, line width=0.7pt, fill=white] (#1,#2) ellipse (5.6 and 4.1);
+    \draw[#4, line width=0.9pt, -{Stealth[length=1.8mm,width=1.5mm]}]
+      ($(#1,#2)+(#3+180:2.6)$) -- ($(#1,#2)+(#3:2.6)$);
+    \draw[#4, line width=0.7pt, fill=white] ($(#1,#2)+(#3+180:2.6)$) circle (0.75);
+    \node[cf/note, anchor=south, text=#4, inner sep=0.5pt] at (#1,#2+4.2) {#5};
+  }
+  \node[font=\cfNoteFont\bfseries, text=cfOurs] at (77.5,47.5) {3DINO, SAM-Med3D};
+  \node[font=\cfNoteFont\bfseries, text=cfBad] at (106.5,47.5) {baselines, BrainFM};
+  \draw[cfLine, line width=0.5pt] (92,16) -- (92,44);
+  % consistent: same direction everywhere, even though datasets sit in different places
+  \dset{70.5}{35}{25}{cfInk}{A}
+  \dset{84.5}{37}{25}{cfInk}{B}
+  \dset{71}{21}{25}{cfInk}{C}
+  \dset{84.5}{22.5}{25}{cfOurs}{unseen}
+  % inconsistent
+  \dset{99.5}{35}{25}{cfInk}{A}
+  \dset{113.5}{37}{115}{cfInk}{B}
+  \dset{100.5}{21}{-55}{cfInk}{C}
+  \dset{113.5}{22.5}{200}{cfBad}{unseen}
+  \node[cf/note, text=cfInk] at (77.5,11.5) {\cfcheck\ same T1$\to$T2};
+  \node[cf/note, text=cfInk] at (106.5,11.5) {\cfcross\ T1$\to$T2 differs};
+  \node[cf/note] at (77.5,7.5) {consistency 0.45--0.48};
+  \node[cf/note] at (106.5,7.5) {consistency 0.11--0.30};
+  \node[cf/note, text=cfInk] at (92,0.5) {consistency predicts which datasets fail};
+  \node[cf/note] at (92,-3.3) {Spearman 0.60 over 110 held-out sets};
+
+  % ================= (c) 3DINO: removing the dataset signal =================
+  \node[cf/note, anchor=north west, text=cfInk] at (127,50) {3DINO, unseen dataset};
+  % horizontal bars, 0..1 over 30 mm
+  \def\bx{144}
+  \draw[cfMuted, line width=0.6pt] (\bx,17) -- (\bx,45);
+  \draw[cfOurs, cf/dashed, line width=0.7pt] ({\bx+0.7165*30},16) -- ({\bx+0.7165*30},46.5);
+  \foreach \k/\lab/\v/\c/\tc in {0/before/0.7165/cfOurs/white, 1/INLP/0.7156/cfBase!45/cfInk,
+      2/LEACE/0.7001/cfBase!45/cfInk, 3/CORAL/0.6576/cfBase!45/cfInk, 4/adversarial/0.5058/cfBase!45/cfInk}{
+    \pgfmathsetmacro{\yy}{42-\k*5.6}
+    \fill[\c] (\bx,\yy-1.9) rectangle ({\bx+\v*30},\yy+1.9);
+    \node[cf/note, text=cfInk, anchor=east] at (\bx-1,\yy) {\lab};
+    \pgfmathsetmacro{\vv}{\v}
+    \node[cf/note, text=\tc, anchor=east, inner sep=0.8pt] at ({\bx+\v*30-0.6},\yy)
+      {\pgfmathprintnumber[fixed, precision=2, zerofill, assume math mode=true]{\vv}};
+  }
+  \node[cf/note, text=cfInk] at (150.5,9) {\cfcross\ no encoder gains};
+  \node[cf/note, align=center] at (150.5,2) {dataset \& sequence\\share directions};
+\end{tikzpicture}
