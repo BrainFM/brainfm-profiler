@@ -16,6 +16,8 @@
 
 ## How this review compares with earlier ones
 
+A catalogue alone cannot tell if datasets can be pooled. Scans differ in size and orientation, and even after preprocessing a model can still tell the datasets apart.
+
 | Work | Scope | Brain MRI datasets | Catalogue | Image | Preprocessing | Features | Code |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
 | [MedSegBench (2024)](https://github.com/zekikus/MedSegBench) | All modalities · segmentation tasks | 1 of 35 | ✅ | ❌ | ❌ | ❌ | ✅ |

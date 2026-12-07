@@ -19,6 +19,8 @@ Why do frozen foundation models fail on new brain MRI datasets? Code and result 
 
 ## Comparison with related work
 
+Earlier work shows that the dataset is visible in the features, but not why this breaks transfer or whether removing it helps. We answer all three.
+
 | Study | Images | Shift tested | Frozen encoders | Dataset/site decodable | Transfer to unseen data | Explains why transfer fails | Dataset-signal removal |
 |---|---|---|:-:|:-:|:-:|:-:|---|
 | [Wachinger et al. (2021)](https://github.com/ai-med/Dataset-Bias) | Brain MRI | 17 studies | — | ✅ | ❌ | ❌ | ❌ |
