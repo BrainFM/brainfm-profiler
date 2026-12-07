@@ -14,18 +14,18 @@ It also contains new experiments added after the paper was published: a cross-da
 
 ## How this review compares with earlier ones
 
-Earlier surveys list datasets but do not measure the images. Some are too broad, covering every body part, and others are too narrow, covering one disease. This review is the only one that covers all four levels, and its code is released.
+Earlier surveys list datasets. This review also measures them, at all four levels.
 
-| Work | Scope | Brain MRI datasets | Dataset catalogue | Image statistics measured | Preprocessing effects measured | Learned features checked | Code |
+| Work | Scope | Brain MRI datasets | Catalogue | Image | Preprocessing | Features | Code |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|
-| MedSegBench (Kuş & Aydin, 2024) | Segmentation, all modalities | 1 of 35 | ✓ | – | – | – | ✓ |
+| MedSegBench (2024) | Segmentation, all modalities | 1 of 35 | ✓ | – | – | – | ✓ |
 | Dishner et al. (2024) | MRI of all body parts | 49 of 110 | ✓ | – | – | – | – |
 | Yearley et al. (2022) | Glioma registries | Glioma only | ✓ | – | – | – | – |
 | Andaloussi et al. (2024) | Adult glioma | Glioma only | ✓ | – | – | – | – |
-| Bonato et al. (2025) | BraTS challenges 2012–2025 | BraTS only | ✓ | – | – | – | – |
-| **This review** | **Adult 3D structural brain MRI** | **55** | ✓ | ✓ (17 datasets) | ✓ (5 steps) | ✓ | ✓ |
+| Bonato et al. (2025) | BraTS 2012–2025 | BraTS only | ✓ | – | – | – | – |
+| **This review** | **Adult 3D brain MRI** | **55** | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-✓ = covered, – = not covered. The image level covers voxel spacing, orientation and intensity. The preprocessing level covers bias field correction, intensity normalization, skull stripping, registration and interpolation. The feature level checks whether datasets can still be told apart in DenseNet121 features. The [probing study](representation_utility/README.md#comparison-with-related-work) extends the feature level to eight encoders and 17 datasets.
+✓ = covered. For more feature-level results, see the [probing study](representation_utility/README.md#comparison-with-related-work).
 
 ## What is in this repository
 

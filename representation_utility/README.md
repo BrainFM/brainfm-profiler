@@ -18,19 +18,19 @@ Frozen features of medical foundation models are known to retain where a scan ca
 
 ## Comparison with related work
 
-Earlier studies show that frozen features encode where a scan came from and fail on new datasets. This work explains why the failure happens and why removing the dataset signal does not fix it.
+Earlier studies show that frozen features fail on new datasets. This work explains why.
 
-| Study | Images | Domains | Frozen encoders | Source decodable | Transfer to unseen domains | Explains the failure | Dataset-signal removal |
+| Study | Images | Domains | Frozen encoders | Source decodable | Unseen-domain transfer | Explains failure | Dataset-signal removal |
 |---|---|---|---|:-:|:-:|:-:|---|
 | Wachinger et al. (2021) | Brain MRI | 17 studies | – | ✓ | – | – | – |
-| Rahbar (2026) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR (brain, CT, untrained) | ✓ | ✓ (held-out sites) | Partly (says the target is weakly encoded) | INLP, ComBat |
-| Mielcarz et al. (2026) | Brain MRI | 7 simulated artifacts | 5 brain and medical FMs | – | – | – | – |
-| Germani et al. (2026) | Mammography | 10 datasets | Several | ✓ | ✓ | Partly (shortcut-risk diagnostics) | Adversarial, worst-group |
-| Nguyen et al. (2026) | Mammography | 3 training, 12 test datasets | 15 | – | ✓ | – | – |
-| de Jong et al. (2025); PathoROB (2025) | Pathology | Up to 34 centres | 10–20 | ✓ | ✓ | – | – |
-| **This work** | **Brain MRI** | **17 public datasets** | **8, plus 3 controls** | ✓ | ✓ (sequence, sex) | ✓ (direction consistency, centring test) | **INLP, LEACE, CORAL, adversarial, each with a matched control** |
+| Rahbar (2026) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR | ✓ | ✓ | Partly | INLP, ComBat |
+| Mielcarz et al. (2026) | Brain MRI | 7 simulated artifacts | 5 FMs | – | – | – | – |
+| Germani et al. (2026) | Mammography | 10 datasets | Several | ✓ | ✓ | Partly | Adversarial, worst-group |
+| Nguyen et al. (2026) | Mammography | 3 + 12 datasets | 15 | – | ✓ | – | – |
+| de Jong et al.; PathoROB (2025) | Pathology | Up to 34 centres | 10–20 | ✓ | ✓ | – | – |
+| **This work** | **Brain MRI** | **17 datasets** | **8 + 3 controls** | ✓ | ✓ | ✓ | **INLP, LEACE, CORAL, adversarial, with controls** |
 
-✓ = studied, – = not studied. "Explains the failure" means the study identifies what in the features makes transfer fail. Here the cause is that datasets encode the content along different directions, and a centring test separates this from a per-dataset shift. Full references are in the paper.
+✓ = studied. Full references are in the paper.
 
 ## Data
 
