@@ -1,4 +1,4 @@
-"""Step 5: how much acquisition vs content information each frozen representation encodes.
+"""How much acquisition vs content information each frozen representation encodes.
 
 Writes results/tables/variance_explained.csv, results/tables/decodability.csv,
 results/figures/fig1_decodability.{png,pdf}.

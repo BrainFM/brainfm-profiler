@@ -1,6 +1,6 @@
 simpleitk
 nibabel
-ants
+antspyx
 nipype
 pandas
 numpy
@@ -9,3 +9,6 @@ scikit-learn
 seaborn
 matplotlib
 scipy
+umap-learn
+requests
+arxiv

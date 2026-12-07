@@ -1,6 +1,6 @@
 """Does a dataset's transfer isolation follow from cheap acquisition metadata?
 
-Different in kind from DRUS (scripts/dataset_utility.py, Step 7): DRUS combined
+Different in kind from DRUS (scripts/dataset_utility.py): DRUS combined
 7 general-purpose descriptors into one equal-weighted composite score and
 validated it against *contribution* (near-zero for almost every dataset --
 a target with almost no signal) -- result: rho ~ -0.10, n=17, null.
@@ -18,7 +18,7 @@ DRUS's own component correlations), and a leave-one-dataset-out logistic
 probe is reported last, explicitly labeled exploratory given n=17.
 
 Writes results/tables/isolation_predictor.csv, results/figures/fig_isolation_predictor.*,
-and NUMBERS.md entries.
+and key numbers to results/NUMBERS.md.
 """
 from __future__ import annotations
 import sys
@@ -52,10 +52,8 @@ MANUAL_LABEL_OFFSETS = {
     "MS-60": (-10, 9, "right"),
 }
 
-# Already asserted as fact in the compiled dissertation
-# (cross_dataset_transfer.tex: "brain-only stripped volumes in a mostly
-# non-stripped pool (NFBS, BrainMetShare)"; UPENN-GBM confirmed unstripped
-# in PLAN.md). Not a guess -- every other dataset in this corpus is raw
+# NFBS and BrainMetShare are distributed skull-stripped; every other dataset
+# here (UPENN-GBM included: the unstripped images are used) is raw
 # clinical/research data, not skull-stripped.
 SKULL_STRIPPED = {"NFBS": True, "BrainMetShare": True}
 

@@ -2,7 +2,7 @@
 functions, so a non-matrix removal method (CORAL's dataset-conditional
 affine map, the adversarial network's non-linear g_theta) can be scored with
 the exact same protocol as INLP/LEACE, without touching debias_analysis.py
-(whose numbers are already compiled into the dissertation).
+(whose reported numbers must stay unchanged).
 
 A Transform is any callable (Z, dataset_labels) -> Z' of matching shape.
 For a plain linear method, `matrix_transform(P)` reproduces `Z @ P` exactly.

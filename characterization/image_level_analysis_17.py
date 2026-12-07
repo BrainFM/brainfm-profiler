@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401,E402
 
 ROOT = Path(__file__).resolve().parent
-FIG_OUT = ROOT.parent.parent / "Dissertation" / "sections" / "datasets" / "figures"
+FIG_OUT = ROOT / "figures"
 
 # 17-dataset corpus: the 13 "core" + 4 "added" datasets, matching the
 # representation-level analysis exactly (MSSEG-2 dropped, not on the drive).
@@ -34,7 +34,7 @@ FILES = [
     "3dmrms", "bgsp", "nskgbm", "upenngbm",
 ]
 
-# cosmetic renames so labels match the chapter's existing naming convention
+# cosmetic renames so labels match the dataset names used in the paper
 # (the raw metadata 'dataset' column uses the collector's internal names)
 RENAME = {
     "BraTS25MET": "BraTS-MET", "BraTS25SSA": "BraTS-SSA", "BraTS25MEN": "BraTS-MEN",

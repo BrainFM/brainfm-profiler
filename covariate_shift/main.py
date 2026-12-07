@@ -35,15 +35,19 @@ warnings.filterwarnings('ignore', category=UserWarning)
 warnings.filterwarnings("ignore")
 
 # --- Define Paths ---
-DATA_ROOT_DS1 = "/home/m.benedichuk/NFBS/NFBS_Dataset"
-DATA_ROOT_DS2 = "/home/m.benedichuk/mounted_storage2_Aracar/unzipped_data/IXI"
-PROCESSED_DATA_DIR = "/home/m.benedichuk/my_article/data/preprocessed_output_healthy_analysis"
-METADATA_CSV_PATH_DS1 = "/home/m.benedichuk/my_article/data/NFBS_metadata.csv"
-METADATA_CSV_PATH_DS2 = "/home/m.benedichuk/my_article/data/IXI_metadata.csv"
-UNIFIED_METADATA_CSV_PATH = "/home/m.benedichuk/my_article/data/unified_metadata_healthy_analysis.csv"
-PLOTS_OUTPUT_DIR = "/home/m.benedichuk/my_article/data/plots/healthy"
-# !!! IMPORTANT: PATH TO YOUR MNI TEMPLATE !!!
-MNI_TEMPLATE_PATH = "/home/m.benedichuk/my_article/src/mni_icbm152_t1_tal_nlin_asym_09a.nii" # Or MNI152_T1_1mm.nii.gz
+# DATASETS_DIR: folder with the NFBS and IXI downloads; WORK_DIR: outputs of this script
+DATASETS_DIR = os.path.expanduser(os.environ.get("DATASETS_DIR", "data"))
+WORK_DIR = os.path.expanduser(os.environ.get("COVSHIFT_WORK_DIR", "outputs/covariate_shift"))
+DATA_ROOT_DS1 = os.path.join(DATASETS_DIR, "NFBS", "NFBS_Dataset")
+DATA_ROOT_DS2 = os.path.join(DATASETS_DIR, "IXI")
+PROCESSED_DATA_DIR = os.path.join(WORK_DIR, "preprocessed_output_healthy_analysis")
+METADATA_CSV_PATH_DS1 = os.path.join(WORK_DIR, "NFBS_metadata.csv")
+METADATA_CSV_PATH_DS2 = os.path.join(WORK_DIR, "IXI_metadata.csv")
+UNIFIED_METADATA_CSV_PATH = os.path.join(WORK_DIR, "unified_metadata_healthy_analysis.csv")
+PLOTS_OUTPUT_DIR = os.path.join(WORK_DIR, "plots", "healthy")
+# MNI152 2009a asymmetric template (mni_icbm152_t1_tal_nlin_asym_09a.nii); set MNI_TEMPLATE
+MNI_TEMPLATE_PATH = os.path.expanduser(os.environ.get(
+    "MNI_TEMPLATE", os.path.join(WORK_DIR, "mni_icbm152_t1_tal_nlin_asym_09a.nii")))
 
 # --- Control Flag for Metadata Collection ---
 FORCE_METADATA_RECOLLECTION = False # Set to True to always regenerate metadata CSVs

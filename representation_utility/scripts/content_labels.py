@@ -1,4 +1,4 @@
-"""E6: age and sex per volume, where the dataset provides them -> outputs/content_labels.parquet.
+"""Age and sex per volume, where the dataset provides them -> outputs/content_labels.parquet.
 
 Sources are the datasets' own demographic tables. Files the drive does not hold
 (OASIS-2, IXI, UPENN-GBM) are kept in representation_utility/metadata/.
@@ -59,7 +59,7 @@ def oasis1(g):
 
 
 def oasis2(g):
-    t = pd.read_excel(META / "oasis_longitudinal_demographics.xlsx").set_index("MRI ID")
+    t = pd.read_excel(DATASETS_DIR / "OASIS-2/oasis_longitudinal_demographics.xlsx").set_index("MRI ID")
     sess = g["path"].str.extract(r"(OAS2_\d+_MR\d)")[0]
     return pd.DataFrame({"image_id": g["image_id"], "age": sess.map(t["Age"]).map(_age),
                          "sex": sess.map(t["M/F"]).map(_sex),
@@ -166,7 +166,7 @@ def main():
 
     with_age = cov[cov["age_n"] > 0]
     with_sex = cov[cov["sex_n"] > 0]
-    add_number("Content labels (E6)",
+    add_number("Content labels",
                f"age for {int(with_age['age_n'].sum())} volumes in {len(with_age)} datasets, "
                f"sex for {int(with_sex['sex_n'].sum())} volumes in {len(with_sex)} datasets; "
                f"dataset mean age ranges {with_age['age_mean'].min():.0f}-{with_age['age_mean'].max():.0f} y. "

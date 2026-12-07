@@ -4,8 +4,8 @@ Code and results for profiling public brain MRI datasets for foundation model de
 
 This repository accompanies the paper
 **[A Structured Review and Quantitative Profiling of Public Brain MRI Datasets for Foundation Model Development](https://www.mdpi.com/2313-433X/11/12/454)**
-(*Journal of Imaging*, 2025, 11(12), 454).
-It also contains new experiments added after the paper was published: a cross-dataset benchmark of frozen representations from eight encoders, including brain-specific and general medical foundation models, on 17 public datasets (`representation_utility/`). These experiments are described in the preprint **Dataset-Specific Directions Limit Transfer of Brain MRI Foundation Model Features** (arXiv link to be added).
+(*Journal of Imaging*, 2025, 11(12), 454; preprint: [arXiv:2510.20196](https://arxiv.org/abs/2510.20196)).
+It also contains new experiments added after the paper was published: a cross-dataset benchmark of frozen representations from eight encoders, including brain-specific and general medical foundation models, on 17 public datasets (`representation_utility/`). These experiments are described in the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
 
 ## What is in this repository
 
@@ -17,6 +17,7 @@ It also contains new experiments added after the paper was published: a cross-da
 | `covariate_shift/` | Residual covariate shift between NFBS and IXI after preprocessing, using DenseNet121 features of a central axial slice | Paper |
 | `figures/` | Preprocessing example figures from the paper | Paper |
 | `representation_utility/` | Frozen-representation benchmark: embedding extraction, dataset and sequence probes, leave-one-dataset-out transfer, and removal of the dataset signal | New experiments |
+| `arxiv/` | LaTeX source, figures and PDF of the preprint for the new experiments | New experiments |
 
 ## Frozen-representation benchmark
 
@@ -41,7 +42,7 @@ pip install -r requirements.txt
 
 ## Data
 
-The datasets are not redistributed. Download them from their original sources, listed in the paper. The metadata CSVs in `characterization/metadata/` store absolute image paths from our machines. Set your own root in `characterization/collect_metadata.py`, or use `path_rewrite` in `representation_utility/configs/datasets.yaml`.
+The datasets are not redistributed. Download them from their original sources, listed in the paper, into one folder with one subfolder per dataset, and set the environment variable `DATASETS_DIR` to that folder. The scripts in `representation_utility/` also read it from `representation_utility/.env`, and `source representation_utility/configs/env.sh` exports it for the rest of the repository. Image paths in the metadata CSVs in `characterization/metadata/` are relative to `DATASETS_DIR`. If a local folder is named differently, use `path_rewrite` in `representation_utility/configs/datasets.yaml`.
 
 ## Citation
 

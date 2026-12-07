@@ -25,7 +25,7 @@ from debias import factor_frame, fit_feature_pipeline  # noqa: E402
 from invariance import REPS, lodo_invariance  # noqa: E402
 from results_lib import save_table  # noqa: E402
 
-ISOLATED_MULTI = ["3D-MR-MS", "MS-60", "BrainMetShare"]  # K3's clearest isolated, multi-modality cases
+ISOLATED_MULTI = ["3D-MR-MS", "MS-60", "BrainMetShare"]  # clearest isolated, multi-sequence cases
 
 
 def main():

@@ -1,6 +1,6 @@
 """Frozen embeddings from current brain-MRI foundation models -> outputs/emb_<model>.parquet.
 
-Input rule (Option A): the shared Chapter 2 geometry (canonical orientation,
+Input rule: the shared geometry used for all encoders (canonical orientation,
 2 mm, 128^3 crop/pad), then only each model's own resize and intensity scaling.
 No extra skull stripping or registration.
 
@@ -14,7 +14,7 @@ No extra skull stripping or registration.
 Controls for 3DINO:
   3dino_rand = same ViT-L, random weights (seed 42), same input
   3dino_z    = 3DINO weights, input z-scored on non-zero voxels (BrainIAC scaling)
-Controls for the Chapter 2 CNNs (same 128^3 geometry, 3DINO percentile scaling
+Controls for the baseline CNNs (same 128^3 geometry, 3DINO percentile scaling
 instead of the shared z-score):
   untrained_pct, medical_pct
 

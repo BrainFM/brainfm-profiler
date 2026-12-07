@@ -7,7 +7,7 @@ probe for the factor and one for modality, take each probe's weight subspace,
 and compute the principal angles between the two subspaces (Björck & Golub).
 A small angle (large overlap = cos(angle)) means the two signals live in
 close to the same directions, so no linear operator can remove one without
-damaging the other -- the direct, operator-free explanation for Step 11's
+damaging the other -- the direct, operator-free explanation for the removal step's
 result.
 
 Writes results/tables/entanglement.csv, results/figures/fig_entanglement.*.

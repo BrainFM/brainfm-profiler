@@ -6,7 +6,7 @@ Three factors, all per scan, no documentation needed:
   efc             - Entropy Focus Criterion on the foreground (motion / ghosting proxy)
 
 biasfield and efc are continuous; each is also bucketed into corpus-wide terciles
-(*_cat = low / medium / high) for the categorical probes in Step 5.
+(*_cat = low / medium / high) for the categorical probes in analyze_representations.py.
 
 Usage: python qc_factors.py [--workers N]
 """

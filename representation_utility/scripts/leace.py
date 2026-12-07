@@ -1,7 +1,7 @@
 """LEACE: closed-form, minimal-collateral-damage linear concept erasure
 (Belrose et al., "LEACE: Perfect Linear Concept Erasure in Closed Form",
 NeurIPS 2023), applied to erase `dataset` identity -- the single most
-aggressive INLP arm (Step 10's "upper bound") -- so INLP and LEACE can be
+aggressive INLP arm (the last factor added in debias.py) -- so INLP and LEACE can be
 compared head to head on the *same* fit/eval split.
 
 Unlike INLP (iterative, greedy, rank-1 per round with a retention guard),

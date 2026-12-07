@@ -37,3 +37,17 @@ preferred-citation:
   year: 2025
   doi: "10.3390/jimaging11120454"
   url: "https://www.mdpi.com/2313-433X/11/12/454"
+references:
+  - type: article
+    title: "Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models"
+    authors:
+      - family-names: Luu
+        given-names: Minh Sao Khue
+      - family-names: Tuchinov
+        given-names: Bair N.
+    year: 2026
+    journal: arXiv preprint
+    identifiers:
+      - type: other
+        value: "arXiv:2610.13027"
+    url: "https://arxiv.org/abs/2610.13027"

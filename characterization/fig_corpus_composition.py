@@ -1,8 +1,11 @@
 """Corpus composition figure for the dataset-level section: (a) subjects per
 dataset, (b) subjects per disease domain, both without UKBioBank. Counts are
-read from the appendix dataset table in the Dissertation repo."""
+read from corpus_datasets.csv (one row per reviewed dataset).
+
+Run: python fig_corpus_composition.py [--out figures/corpus_composition.pdf]
+"""
 from __future__ import annotations
-import re
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -16,24 +19,15 @@ matplotlib.rcParams.update({
     "mathtext.fontset": "stix",
 })
 
-DISS = Path("/Volumes/KHUE1TB/projects/Dissertation")
-TABLE = DISS / "sections/appendix/main.tex"
-OUT = DISS / "sections/datasets/figures/corpus_composition.pdf"
+HERE = Path(__file__).resolve().parent
+TABLE = HERE / "corpus_datasets.csv"
 
 INK, MUTED, GRID = "#222222", "#666666", "#e5e5e5"
 BAR = "#2a78d6"
 
 
 def load_table() -> pd.DataFrame:
-    body = TABLE.read_text().split("\\endlastfoot")[1].split("\\end{longtable}")[0]
-    rows = []
-    for line in body.splitlines():
-        parts = [p.strip() for p in line.rstrip("\\ ").split("&")]
-        if len(parts) != 4:
-            continue
-        name = re.sub(r"\\cite\{[^}]*\}", "", parts[0]).strip().strip("{}")
-        rows.append((name, parts[2].split(",")[0].strip(), int(parts[3].replace(",", ""))))
-    return pd.DataFrame(rows, columns=["dataset", "domain", "subjects"])
+    return pd.read_csv(TABLE)
 
 
 def style(ax):
@@ -85,6 +79,10 @@ def panel_domains(ax, df: pd.DataFrame):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=HERE / "figures" / "corpus_composition.pdf")
+    out = ap.parse_args().out
+    out.parent.mkdir(parents=True, exist_ok=True)
     df = load_table()
     df = df[df.dataset != "UKBioBank"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1.05, 1]})
@@ -93,9 +91,9 @@ def main():
     for ax, lab in ((a, "(a)"), (b, "(b)")):
         ax.set_title(lab, loc="left", fontsize=9, color=INK)
     fig.tight_layout(w_pad=2.0)
-    fig.savefig(OUT, bbox_inches="tight")
-    fig.savefig(OUT.with_suffix(".png"), bbox_inches="tight", dpi=200)
-    print(f"saved {OUT}")
+    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(out.with_suffix(".png"), bbox_inches="tight", dpi=200)
+    print(f"saved {out}")
 
 
 if __name__ == "__main__":

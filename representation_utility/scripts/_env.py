@@ -19,7 +19,8 @@ if _envfile.is_file():
             os.environ.setdefault(k.strip(), v.strip())
 
 METADATA_DIR = REPO / "characterization" / "metadata"
-DATASETS_DIR = Path("/Volumes/BACH2TB/Datasets")
+# root folder that holds one subfolder per dataset; set DATASETS_DIR in .env or the shell
+DATASETS_DIR = Path(os.environ.get("DATASETS_DIR", REPO / "data")).expanduser()
 OUT = ROOT / "outputs"
 FIG = ROOT / "figures"
 LOG = ROOT / "logs"

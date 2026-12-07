@@ -1,7 +1,8 @@
-"""Chapter 2 figures: per-encoder cross-dataset transfer (with controls) and
-dataset identification vs transfer. Reads existing tables only; writes to
-results/figures/ and copies the PDFs to the Dissertation figures folder."""
+"""Figures: per-encoder cross-dataset transfer (with controls) and dataset
+identification vs transfer. Reads existing tables only; writes to
+results/figures/. If FIG_COPY_DIR is set, the PDFs are also copied there."""
 from __future__ import annotations
+import os
 import shutil
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import pandas as pd
 
 from results_lib import FIGURES, TABLES, save_fig
 
-DISS_FIG = Path("/Volumes/KHUE1TB/projects/Dissertation/sections/datasets/figures")
+COPY_DIR = os.environ.get("FIG_COPY_DIR")
 
 OLD, BRAIN, BROAD = "#8a8a85", "#eb6834", "#2a78d6"
 ENCODERS = [  # (key, label, colour, is_control)
@@ -88,14 +89,14 @@ def fig_identify_vs_transfer(pm: pd.DataFrame):
 
 def main():
     pm = multi_modality_bacc()
-    for name, fig in (("ch2_fm_transfer", fig_transfer(pm)),
-                      ("ch2_identify_vs_transfer", fig_identify_vs_transfer(pm))):
+    for name, fig in (("fm_transfer", fig_transfer(pm)),
+                      ("identify_vs_transfer", fig_identify_vs_transfer(pm))):
         save_fig(fig, name)
         plt.close(fig)
-        if DISS_FIG.parent.exists():
-            DISS_FIG.mkdir(exist_ok=True)
-            shutil.copy(FIGURES / f"{name}.pdf", DISS_FIG / f"{name}.pdf")
-            print(f"copied {name}.pdf -> {DISS_FIG}")
+        if COPY_DIR:
+            Path(COPY_DIR).mkdir(parents=True, exist_ok=True)
+            shutil.copy(FIGURES / f"{name}.pdf", Path(COPY_DIR) / f"{name}.pdf")
+            print(f"copied {name}.pdf -> {COPY_DIR}")
 
 
 if __name__ == "__main__":

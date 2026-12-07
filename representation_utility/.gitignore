@@ -9,3 +9,7 @@ logs/*
 __pycache__/
 .env
 JEPA_IDEAS.md
+external/
+results/NUMBERS.md
+results/guidelines.md
+results/**/*.tex

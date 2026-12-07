@@ -1,4 +1,4 @@
-"""Benchmark with the new brain FMs: re-run the Chapter 2 analyses for every
+"""Benchmark with the new brain FMs: re-run the earlier analyses for every
 representation, reusing the existing functions. Writes *_fm tables only; the
 existing tables are left as they are.
 
@@ -9,8 +9,8 @@ existing tables are left as they are.
   retrieval_purity_fm.csv   k=10 dataset/modality purity
   pairwise_transfer_fm.csv  source -> target modality transfer, per rep
   geometry_transfer_fm.csv  distance vs transfer: against the medical pairwise
-                            transfer used in Chapter 2, and against each rep's own
-  lodo_age_sex_fm.csv       E6 sex/age LODO + within-dataset (+ _summary)
+                            transfer from the earlier analysis, and against each rep's own
+  lodo_age_sex_fm.csv       sex/age LODO + within-dataset (+ _summary)
   benchmark_fm_summary.csv  one row per rep
 
 Usage: python benchmark_fm.py [--reps handcrafted untrained ... 3dino brainfm]
@@ -165,7 +165,7 @@ def _numbers(s):
     add_number("FM benchmark: LODO modality transfer (mean accuracy)", fmt("lodo_modality_mean"))
     add_number("FM benchmark: retrieval dataset purity (k=10, chance 0.06)", fmt("dataset_purity"))
     add_number("FM benchmark: distance vs medical pairwise transfer (Spearman rho)", fmt("geo_rho_medical", "{:+.2f}"))
-    add_number("FM benchmark: LODO sex bAcc (within-dataset in the E6 table)", fmt("sex_lodo"))
+    add_number("FM benchmark: LODO sex bAcc (within-dataset in the sex/age table)", fmt("sex_lodo"))
     add_number("FM benchmark: LODO age r inside held-out dataset", fmt("age_r_lodo"))
 
 

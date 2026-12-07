@@ -9,7 +9,7 @@ import nibabel as nib
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _env import METADATA_DIR, OUT, LOG, SEED  # noqa: E402
+from _env import DATASETS_DIR, METADATA_DIR, OUT, LOG, SEED  # noqa: E402
 
 CFG_DIR = Path(__file__).resolve().parents[1] / "configs"
 KEEP_MODALITIES = {"T1", "T1c", "T2", "FLAIR", "PD"}
@@ -76,6 +76,9 @@ def main() -> None:
         rw = d.get("path_rewrite")
         if rw:
             df["image_path"] = df["image_path"].astype(str).str.replace(rw[0], rw[1], regex=False)
+        # CSV paths are relative to DATASETS_DIR
+        df["image_path"] = [p if Path(p).is_absolute() else str(DATASETS_DIR / p)
+                            for p in df["image_path"].astype(str)]
 
         df["modality_raw"] = df["modality"].astype(str).str.strip().str.lower()
         df["modality"] = df["modality_raw"].map(modmap)

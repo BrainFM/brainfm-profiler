@@ -1,6 +1,6 @@
 """Cheap check: does cross-representation embedding-space distance between two
 datasets predict their measured pairwise transfer accuracy (pairwise_transfer.csv,
-already computed in Step 6 -- no new transfer experiments here)?
+already computed in cross_dataset_transfer.py -- no new transfer experiments here)?
 
 Motivated by a proposal to build a "representation shift" taxonomy (persistent /
 absorbed / emergent / amplified) across untrained -> medical -> selfsup and use it

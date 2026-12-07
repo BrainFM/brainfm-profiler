@@ -3,6 +3,9 @@
 Run:  python collect_metadata.py <name> [<name> ...]
       python collect_metadata.py --all
       python collect_metadata.py            (list names)
+
+Datasets are read from $DATASETS_DIR (default: ../data). image_path is stored
+relative to that folder.
 """
 import os
 import re
@@ -17,7 +20,8 @@ try:
 except ImportError:  # older pandas
     EmptyDataError = ValueError
 
-DATASETS_ROOT = "/Volumes/BACH2TB/Datasets"
+DATASETS_ROOT = os.path.expanduser(os.environ.get(
+    "DATASETS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")))
 METADATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "metadata")
 
 SCHEMA = {
@@ -96,6 +100,8 @@ def collect_metadata(image_paths, csv_file, extract_nonimage_attributes_fn, flus
         if str(non_image.get("image_id")) in done:
             continue
         metadata = {**extract_image_attributes(image_path), **non_image}
+        if os.path.abspath(image_path).startswith(os.path.abspath(DATASETS_ROOT) + os.sep):
+            metadata["image_path"] = os.path.relpath(image_path, DATASETS_ROOT)
         if not check_schema(metadata):
             raise ValueError(f"Bad schema for {image_path}")
         buffer.append(metadata)

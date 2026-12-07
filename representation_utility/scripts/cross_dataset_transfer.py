@@ -1,4 +1,4 @@
-"""Step 6: cross-dataset transfer of modality classification + label-free retrieval.
+"""Cross-dataset transfer of modality classification + label-free retrieval.
 
 Writes results/tables/{lodo_transfer,within_dataset,pairwise_transfer,retrieval_purity}.csv
 and results/figures/fig2_transfer.{png,pdf}.
@@ -132,7 +132,7 @@ def main():
 
     lodo_wide = lodo_df.pivot(index="dataset", columns="representation", values="accuracy")
     lodo_wide["n_modalities"] = lodo_df.groupby("dataset")["n_modalities"].first()
-    lodo_wide["transfer_score"] = lodo_wide[FIG_REP]  # feeds DRUS (Step 7)
+    lodo_wide["transfer_score"] = lodo_wide[FIG_REP]  # feeds DRUS (dataset_utility.py)
     lodo_wide = lodo_wide.reset_index().merge(idx.groupby("dataset")["domain"].first().reset_index())
     save_table(lodo_wide.sort_values("transfer_score"), "lodo_transfer")
     save_table(within_all, "within_dataset")

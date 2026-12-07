@@ -6,7 +6,27 @@ from abc import ABC, abstractmethod
 from xml.etree import ElementTree as ET
 
 import arxiv
-from utils import save_to_csv, remove_duplicate_titles, filter_by_keyword
+import pandas as pd
+
+
+def remove_duplicate_titles(metadata):
+    seen, out = set(), []
+    for m in metadata:
+        key = " ".join(m["title"].lower().split())
+        if key not in seen:
+            seen.add(key)
+            out.append(m)
+    return out
+
+
+def filter_by_keyword(metadata, keyword):
+    """Keep articles whose title or abstract contains the keyword (case-insensitive)."""
+    k = keyword.lower()
+    return [m for m in metadata if k in m["title"].lower() or k in m["abstract"].lower()]
+
+
+def save_to_csv(metadata, output_csv):
+    pd.DataFrame(metadata).to_csv(output_csv, index=False)
 
 SUPPORTING_DB = ["arxiv", "pubmed"]
 

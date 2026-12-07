@@ -1,4 +1,4 @@
-"""Step 8: turn the measured results into guidelines + a hold-out recommendation table."""
+"""Turn the measured results into guidelines + a hold-out recommendation table."""
 from __future__ import annotations
 import sys
 from pathlib import Path

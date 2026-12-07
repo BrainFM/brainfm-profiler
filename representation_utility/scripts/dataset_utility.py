@@ -1,4 +1,4 @@
-"""Step 7: Dataset Representation-Learning Utility Score (DRUS) and its validation.
+"""Dataset Representation-Learning Utility Score (DRUS) and its validation.
 
 Writes results/tables/{drus_ranking,drus_validation}.csv and
 results/figures/fig3_drus.{png,pdf}.

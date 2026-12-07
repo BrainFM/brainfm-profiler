@@ -3,7 +3,7 @@
 For each representation, fit one projection matrix P on a patient-disjoint split
 that removes the linearly decodable directions for a graded sequence of
 non-biological factors, then report decodability before / after on the held-out
-split. P (and the feature pipeline it lives in) is saved for Step 11.
+split. P (and the feature pipeline it lives in) is saved for later use.
 
 INLP: Ravfogel et al., "Null It Out", ACL 2020.
 

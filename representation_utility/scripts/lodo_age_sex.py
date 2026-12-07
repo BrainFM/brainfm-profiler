@@ -1,4 +1,4 @@
-"""E6: LODO sex classification and age regression from frozen embeddings.
+"""LODO sex classification and age regression from frozen embeddings.
 
 Only datasets with labels take part (outputs/content_labels.parquet). Same
 feature pipeline as the modality LODO (scaler + PCA-100 fit on the training
@@ -145,11 +145,11 @@ def _numbers(s):
         return s[(s.task == task) & (s.setting == setting)].set_index("representation")
 
     sl, sw = pick("sex", "lodo"), pick("sex", "within")
-    add_number("LODO sex (E6, balanced accuracy, mean over held-out datasets; within-dataset in brackets)",
+    add_number("LODO sex (balanced accuracy, mean over held-out datasets; within-dataset in brackets)",
                "; ".join(f"{r} {sl.loc[r, 'bacc_mean']:.2f} ({sw.loc[r, 'bacc_mean']:.2f})" for r in sl.index)
                + f" (chance 0.50, n={int(sl['n_datasets'].iloc[0])} datasets)")
     al, aw = pick("age", "lodo"), pick("age", "within")
-    add_number("LODO age (E6, MAE in years vs predict-training-mean baseline; within-dataset r in brackets)",
+    add_number("LODO age (MAE in years vs predict-training-mean baseline; within-dataset r in brackets)",
                "; ".join(f"{r} {al.loc[r, 'mae_mean']:.1f} vs {al.loc[r, 'mae_mean_baseline']:.1f}, "
                          f"r={al.loc[r, 'pearson_r_mean']:.2f} ({aw.loc[r, 'pearson_r_mean']:.2f})"
                          for r in al.index)

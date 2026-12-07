@@ -1,0 +1,56 @@
+dataset,domain,subjects
+[18F]MK6240,Healthy,33
+3D-MR-MS,Multiple Sclerosis,30
+ABIDE-I,Autism,1112
+ABIDE-II,Autism,1114
+ADNI,Neurodegenerative,2432
+AOMIC-ID1000,Healthy,928
+AOMIC-PIOP1,Healthy,216
+AOMIC-PIOP2,Healthy,226
+ARC,Stroke,230
+ATLAS R2.0,Stroke,955
+BBSRC,Healthy,34
+BGSP,Healthy,1570
+BrainMetShare,Brain Tumor,156
+BraTS-GLI (2025),Brain Tumor,1809
+BraTS-MEN (2025),Brain Tumor,750
+BraTS-MET (2025),Brain Tumor,1778
+BraTS-SSA (2025),Brain Tumor,95
+CC-359,Healthy,359
+DLBS,Healthy,464
+EDEN2020,Brain Tumor,45
+EPISURG,Epilepsy,430
+HBN-SSI,Healthy,13
+HCP,Healthy,1200
+ICTS,Brain Tumor,1591
+IDB-MRXFDG,Healthy,37
+IDEAS,Epilepsy,442
+ISLES22,Stroke,400
+IXI,Healthy,581
+MBSR,Healthy,147
+Meningioma-SEG-CLASS,Brain Tumor,96
+MGH Wild,Healthy,1110
+MICA-MICs,Healthy,50
+MOTUM,Brain Tumor,66
+MS-60,Multiple Sclerosis,60
+MSLesSeg,Multiple Sclerosis,75
+MSSEG-2,Multiple Sclerosis,100
+MSValid,Multiple Sclerosis,84
+NFBS,Psychiatric Disorders,125
+NIMH-Ketamine,Psychiatric Disorders,58
+NIMH-RV,Healthy,1859
+NSK-GBM,Brain Tumor,337
+OASIS-1,Neurodegenerative,416
+OASIS-2,Neurodegenerative,150
+PPMI,Neurodegenerative,683
+QIN-BRAIN-DSC-MRI,Brain Tumor,49
+ReMIND,Brain Tumor,114
+SOOP,Stroke,1669
+UCLA,Psychiatric Disorders,272
+UCSF-ALPTDG,Brain Tumor,298
+UCSF-BMSR,Brain Tumor,412
+UCSF-PDGM,Brain Tumor,495
+UKBioBank,Multiple Diseases,100000
+UMF-PD,Neurodegenerative,83
+UPenn-GBM,Brain Tumor,630
+WMH,White Matter Hyperintensities,170

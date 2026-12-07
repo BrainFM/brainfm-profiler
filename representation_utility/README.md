@@ -1,6 +1,6 @@
-# Dataset-specific directions limit transfer of brain MRI foundation model features
+# Dataset-specific encoding of image content underlies cross-dataset failure in brain MRI foundation models
 
-Code and result tables for the preprint **Dataset-Specific Directions Limit Transfer of Brain MRI Foundation Model Features** (arXiv link TBA).
+Code and result tables for the preprint **[Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models](https://arxiv.org/abs/2610.13027)**.
 
 Frozen features of medical foundation models are known to retain where a scan came from and to lose accuracy on new datasets. This work asks why. Eight frozen representations are evaluated on 4,167 volumes from 17 public brain MRI datasets by predicting the MRI sequence (T1, T1c, T2, FLAIR) on a dataset held out from training.
 
@@ -13,10 +13,13 @@ Frozen features of medical foundation models are known to retain where a scan ca
 
 ## Data
 
-The 17 datasets are public and must be downloaded from their original sources under their own licences (see the paper for the list and references). Neither the images nor the extracted embeddings are redistributed here, because several licences do not permit sharing data derived from the scans.
+The 17 datasets are public and must be downloaded from their original sources under their own licences (see the paper for the list and references). The images and the extracted embeddings are not redistributed here. The repository contains only per-scan descriptors (shape, voxel spacing, orientation, intensity range) and the following lists and labels:
 
 - `results/tables/sampled_scans.csv`: the 4,167 scans used (dataset, patient, image ID, sequence).
-- `configs/datasets.yaml`: the datasets and how their metadata CSVs (in `../characterization/metadata/`) map to local paths. The CSVs store absolute paths from our machines; use `path_rewrite` to point them at your copy.
+- `configs/datasets.yaml`: the datasets and their metadata CSVs (in `../characterization/metadata/`). Image paths in the CSVs are relative to `DATASETS_DIR`, the folder that holds one subfolder per dataset (`IXI/`, `NFBS/`, `BraTS25/`, ...). Set it in `.env`. If a local folder is named differently, use `path_rewrite`.
+- `metadata/`: age and sex for IXI (ID, sex and age only, from the IXI demographics sheet; IXI data are CC BY-SA 3.0, https://brain-development.org/ixi-dataset/) and the UPENN-GBM clinical table (TCIA, CC BY 4.0, https://doi.org/10.7937/TCIA.709X-DN49).
+
+Age and sex for the other datasets are read from files that come with each download. One of them must be placed by hand: the OASIS-2 demographics sheet `oasis_longitudinal_demographics.xlsx` from https://sites.wustl.edu/oasisbrains/ goes in `$DATASETS_DIR/OASIS-2/`.
 
 ## Representations
 
@@ -38,15 +41,64 @@ cd brainfm-profiler/representation_utility
 python -m venv .venv
 source configs/env.sh              # activates .venv, keeps model caches in weights/
 pip install -r requirements.txt
-cp .env.example .env               # optional: add a Hugging Face token
+cp .env.example .env               # set DATASETS_DIR; optionally add a Hugging Face token
 ```
 
-The foundation model code is not included. Clone it into `external/` and put the checkpoints in `weights/` (paths are listed in `scripts/extract_fm_embeddings.py`):
+Tested with Python 3.14 and the versions pinned in `requirements.txt`.
 
-- [BrainIAC](https://github.com/AIM-KannLab/BrainIAC)
-- [BrainFM](https://github.com/jhuldr/BrainFM)
-- [3DINO](https://github.com/AICONSlab/3DINO)
-- [SAM-Med3D](https://github.com/uni-medical/SAM-Med3D)
+### Foundation model code and weights
+
+The model code and checkpoints are not included. After setup, this folder should contain:
+
+```
+representation_utility/
+├── external/                      # model code, cloned at the commits used for the paper
+│   ├── 3DINO/
+│   ├── BrainFM/
+│   └── SAM-Med3D/
+└── weights/
+    ├── model_swinvit.pt           # SwinUNETR (baseline)
+    ├── brainiac/BrainIAC.ckpt
+    ├── 3dino/3dino_vit_weights.pth
+    ├── brainfm/assets/brainfm_pretrained.pth
+    └── sammed3d/sam_med3d_turbo.pth
+```
+
+**1. Model code.** Only three repositories are imported (BrainIAC is rebuilt with MONAI's ViT, so its code is not needed):
+
+```bash
+git clone https://github.com/AICONSlab/3DINO.git external/3DINO
+git -C external/3DINO checkout 85bd4435c1b2ada41cd34cd15cad17c4d3c88d89
+git clone https://github.com/jhuldr/BrainFM.git external/BrainFM
+git -C external/BrainFM checkout f1731a15026db790fdbc251ff135ce083917fa56
+git clone https://github.com/uni-medical/SAM-Med3D.git external/SAM-Med3D
+git -C external/SAM-Med3D checkout f3de1fa10da98e46f49f176773d2b1e306ba131f
+```
+
+No extra installation is needed: the scripts add these folders to the Python path themselves.
+
+**2. Checkpoints.** The 3DINO weights are gated: accept the terms on https://huggingface.co/AICONSlab/3DINO-ViT, then log in with `hf auth login` or set `HF_TOKEN` in `.env`.
+
+```bash
+hf download AICONSlab/3DINO-ViT 3dino_vit_weights.pth \
+    --revision 8a00a2bb14becb3fbe955064837322a3217f7ac0 --local-dir weights/3dino
+hf download peirong26/BrainFM assets/brainfm_pretrained.pth \
+    --revision e8a77e99088d681c594ba306985abba5a5b75cbe --local-dir weights/brainfm
+hf download blueyo0/SAM-Med3D sam_med3d_turbo.pth \
+    --revision fc482a040ea69cdc9ae576a1d6bd9db02ab1994c --local-dir weights/sammed3d
+curl -L -o weights/model_swinvit.pt \
+    https://github.com/Project-MONAI/MONAI-extra-test-data/releases/download/0.8.1/model_swinvit.pt
+```
+
+BrainIAC is distributed through the link in the [BrainIAC README](https://github.com/AIM-KannLab/BrainIAC#model-checkpoints). Download `BrainIAC.ckpt` from there and save it as `weights/brainiac/BrainIAC.ckpt`. MedicalNet (ResNet-34) needs no manual step: MONAI downloads it from `TencentMedicalNet/MedicalNet-Resnet34` into `weights/hf_cache/` on first use.
+
+**3. Check** that the files are identical to the ones used for the paper:
+
+```bash
+shasum -a 256 -c configs/weights.sha256      # Linux: sha256sum -c configs/weights.sha256
+```
+
+The checkpoints keep their own licences. The 3DINO weights (CC BY-NC-ND 4.0) and BrainIAC (Mass General Brigham non-commercial licence) are for non-commercial use only.
 
 ## Reproducing the results
 
@@ -75,7 +127,7 @@ python scripts/removal_lodo.py --reps 3dino   # dataset-signal removal, one run 
 python scripts/removal_lodo.py --merge        #   then merge
 
 # 4. figures
-python scripts/fig_chapter2.py                # transfer per encoder, identification vs transfer
+python scripts/fig_transfer.py                # transfer per encoder, identification vs transfer
 ```
 
 `benchmark_fm.py` reuses `results/tables/decodability.csv` and `pairwise_transfer.csv` from earlier analyses; both are committed.
@@ -93,11 +145,23 @@ python scripts/fig_chapter2.py                # transfer per encoder, identifica
 | Label-free failure prediction | `failure_prediction.py` | `failure_prediction{,_summary}.csv` |
 | Dataset-signal removal | `removal_lodo.py` | `removal_lodo{,_summary}.csv` |
 
-The committed tables are the ones behind the reported numbers. Figures are written to `results/figures/`. Other scripts in `scripts/` belong to earlier analyses and are not needed for the paper.
+The committed tables are the ones behind the reported numbers. Figures are written to `results/figures/`. Other scripts in `scripts/` belong to earlier analyses and are not needed for the paper. Their outputs are kept in `results/archive/` (see its README).
 
 ## Citation
 
-Paper: arXiv link TBA.
+> Luu, M.S.K.; Tuchinov, B.N.
+> Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain MRI Foundation Models.
+> arXiv:2610.13027, 2026. https://arxiv.org/abs/2610.13027
+
+```bibtex
+@article{luu2026datasetspecific,
+  title   = {Dataset-Specific Encoding of Image Content Underlies Cross-Dataset Failure in Brain {MRI} Foundation Models},
+  author  = {Luu, Minh Sao Khue and Tuchinov, Bair N.},
+  journal = {arXiv preprint arXiv:2610.13027},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.13027}
+}
+```
 
 ## License
 
