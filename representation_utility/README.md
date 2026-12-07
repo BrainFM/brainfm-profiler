@@ -16,6 +16,22 @@ Frozen features of medical foundation models are known to retain where a scan ca
 - Transfer follows **direction consistency**: whether the directions that separate the sequences agree across datasets. It explains which held-out datasets fail (for the sequence and for sex), ranks representations from the training datasets alone, and, computed on an unlabelled new dataset, warns of failure better than confidence-based estimators.
 - Removing the dataset signal (INLP, LEACE, CORAL, adversarial), each against a matched control, never improves sequence transfer, because dataset and sequence share feature directions. A centring test shows when alignment can help instead.
 
+## Comparison with related work
+
+Earlier studies show that frozen features encode where a scan came from and fail on new datasets. This work explains why the failure happens and why removing the dataset signal does not fix it.
+
+| Study | Images | Domains | Frozen encoders | Source decodable | Transfer to unseen domains | Explains the failure | Dataset-signal removal |
+|---|---|---|---|:-:|:-:|:-:|---|
+| Wachinger et al. (2021) | Brain MRI | 17 studies | – | ✓ | – | – | – |
+| Rahbar (2026) | Brain MRI | Sites of ABIDE I/II | 3 SwinUNETR (brain, CT, untrained) | ✓ | ✓ (held-out sites) | Partly (says the target is weakly encoded) | INLP, ComBat |
+| Mielcarz et al. (2026) | Brain MRI | 7 simulated artifacts | 5 brain and medical FMs | – | – | – | – |
+| Germani et al. (2026) | Mammography | 10 datasets | Several | ✓ | ✓ | Partly (shortcut-risk diagnostics) | Adversarial, worst-group |
+| Nguyen et al. (2026) | Mammography | 3 training, 12 test datasets | 15 | – | ✓ | – | – |
+| de Jong et al. (2025); PathoROB (2025) | Pathology | Up to 34 centres | 10–20 | ✓ | ✓ | – | – |
+| **This work** | **Brain MRI** | **17 public datasets** | **8, plus 3 controls** | ✓ | ✓ (sequence, sex) | ✓ (direction consistency, centring test) | **INLP, LEACE, CORAL, adversarial, each with a matched control** |
+
+✓ = studied, – = not studied. "Explains the failure" means the study identifies what in the features makes transfer fail. Here the cause is that datasets encode the content along different directions, and a centring test separates this from a per-dataset shift. Full references are in the paper.
+
 ## Data
 
 The 17 datasets are public and must be downloaded from their original sources under their own licences (see the paper for the list and references). The images and the extracted embeddings are not redistributed here. The repository contains only per-scan descriptors (shape, voxel spacing, orientation, intensity range) and the following lists and labels:
