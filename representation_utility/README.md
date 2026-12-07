@@ -4,7 +4,7 @@ Code and result tables for the preprint **[Dataset-Specific Encoding of Image Co
 
 Frozen features of medical foundation models are known to retain where a scan came from and to lose accuracy on new datasets. This work asks why. Eight frozen representations are evaluated on 4,167 volumes from 17 public brain MRI datasets by predicting the MRI sequence (T1, T1c, T2, FLAIR) on a dataset held out from training.
 
-<p align="center"><img src="../figures/teaser/fig_teaser_encoders.jpg" width="100%" alt="Overview: encoders recognise the sequence within a dataset but lose it on unseen datasets because sequence directions disagree across datasets; removing the dataset signal does not help"></p>
+<p align="center"><img src="../figures/teaser/fig_teaser_encoders.svg" width="100%" alt="Overview: encoders recognise the sequence within a dataset but lose it on unseen datasets because sequence directions disagree across datasets; removing the dataset signal does not help"></p>
 
 **Frozen encoders recognise the MRI sequence inside every dataset but lose it on an unseen one, because each dataset encodes the sequence along a different direction.**
 (a) Sequence balanced accuracy within a dataset (open circles) and on a held-out dataset (filled). Only 3DINO and SAM-Med3D keep most of it. (b) Schematic: when the T1→T2 direction is the same in every dataset, a probe trained on A–C works on a new dataset, even if the datasets sit in different places; when the directions differ, it fails. Direction consistency is measured per held-out dataset and tracks transfer. (c) Removing the dataset signal from 3DINO features with four methods never raises transfer above the uncorrected 0.72, and no encoder gains, because dataset and sequence share feature directions.
