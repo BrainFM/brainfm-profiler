@@ -12,10 +12,10 @@ Why do frozen foundation models fail on new brain MRI datasets? Code and result 
 
 ## Main findings
 
-- Every encoder identifies the source dataset (balanced accuracy 0.84–0.95) and the sequence within a dataset (0.84–0.97).
-- On an unseen dataset, only 3DINO (0.72) and SAM-Med3D (0.69) keep the sequence; the rest, including two brain-specific models, fall to 0.44–0.55.
-- Transfer follows **direction consistency**: whether sequence directions agree across datasets. On an unlabelled new dataset, it predicts failure better than confidence-based estimators.
-- Removing the dataset signal (INLP, LEACE, CORAL, adversarial) never improves transfer, because dataset and sequence share feature directions.
+- **The models already know the MRI sequence, but encode it differently in each dataset.** Within one dataset, every encoder separates T1, T2 and FLAIR well. Across datasets, the feature direction for each sequence changes, so a classifier trained on some datasets points the wrong way on a new one.
+- **A simple check warns of failure in advance.** Measuring whether these directions agree across datasets shows which encoder will transfer and, on a new dataset without labels, whether it is likely to fail.
+- **Erasing the dataset fingerprint does not help.** Standard removal methods take out the dataset signal but take the sequence information with it, because both lie along the same feature directions.
+- **Broad pretraining matters more than brain-specific pretraining.** Only the two models pretrained on many organs and scanners (3DINO, SAM-Med3D) transfer; the two brain-specific models do no better than an untrained network.
 
 ## Comparison with related work
 
